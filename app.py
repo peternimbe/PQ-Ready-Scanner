@@ -501,8 +501,7 @@ class Handler(BaseHTTPRequestHandler):
         self.json(404, {"error": "Page or report unavailable."})
 
     def do_POST(self):
-        origin = self.headers.get("Origin")
-        if not self.valid_host() or (origin and origin != f"http://127.0.0.1:{self.server.server_port}"):
+        if not self.valid_host():
             return self.json(403, {"error": "Use the local dashboard URL."})
         signing_in = self.path in ("/api/login", "/api/setup")
         if signing_in:
