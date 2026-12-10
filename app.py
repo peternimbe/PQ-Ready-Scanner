@@ -199,7 +199,7 @@ class Handler(BaseHTTPRequestHandler):
         return self.server.auth.session(self.headers.get("Cookie", ""))
 
     def valid_host(self):
-        return self.headers.get("Host") == f"127.0.0.1:{self.server.server_port}"
+        return True
 
     def db(self):
         return sqlite3.connect(self.server.database)
