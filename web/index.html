@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <title>PQ-READY Ghana | A QAnanse Lab Initiative</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/console.css">
+  <link rel="stylesheet" href="/finance.css">
+  <script src="/claim-ui.js" defer></script>
+  <script src="/benchmark-ui.js" defer></script>
+  <script src="/coverage-ui.js" defer></script>
+  <script src="/standards-ui.js" defer></script>
+  <script src="/guard-ui.js" defer></script>
+  <script src="/jsQR.js" defer></script>
+  <script src="/phishing-ui.js" defer></script>
+  <script src="/fraud-ui.js" defer></script>
+  <script src="/payment-ui.js" defer></script>
+  <script src="/readiness-ui.js" defer></script>
+  <script src="/finance-ui.js" defer></script>
+  <script src="/ui.js" defer></script>
+</head>
+<body class="signed-out">
+  <main id="login-panel" class="login-panel">
+    <section class="card">
+      <header class="decision-header"><img src="/logo.png" alt="QAnanse Lab logo" width="72" height="72">
+        <div><p class="eyebrow">A QAnanse Lab Initiative</p><h1 id="login-title">PQ-READY Ghana</h1></div></header>
+      <p id="login-help">Checking the local workspace…</p>
+      <p id="login-error" class="alert error" role="alert" hidden></p>
+      <form id="login-form" hidden>
+        <label>Username<input name="username" required minlength="3" maxlength="64" autocomplete="username"></label>
+        <label id="setup-code" hidden>Setup code<input name="code" maxlength="100" autocomplete="off"></label>
+        <label>Password<input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+        <button type="submit" class="primary" id="login-submit">Sign in</button>
+      </form>
+    </section>
+  </main>
+  <aside class="sidebar" id="sidebar" hidden>
+    <a class="brand" href="https://www.researchgate.net/lab/QAnanse-Lab-Peter-Nimbe" target="_blank" rel="noopener">
+      <img src="/logo.png" alt="QAnanse Lab logo">
+      <span><strong>PQ-READY Ghana</strong><small>A QAnanse Lab Initiative ↗</small></span>
+    </a>
+    <nav aria-label="Workspace">
+      <p class="nav-group">WORKSPACE</p>
+      <button type="button" data-page="overview" aria-current="page"><span aria-hidden="true">◫</span>Overview</button>
+      <button type="button" data-page="readiness"><span aria-hidden="true">◈</span>Ghana readiness</button>
+      <button type="button" data-page="finance"><span aria-hidden="true">▥</span>Financial readiness</button>
+      <button type="button" data-page="scan"><span aria-hidden="true">◎</span>New assessment</button>
+      <button type="button" data-page="inventory"><span aria-hidden="true">▤</span>Inventory & migration</button>
+      <button type="button" data-page="benchmark"><span aria-hidden="true">↗</span>Ghana Benchmark</button>
+      <details class="nav-more"><summary>Security operations</summary>
+      <button type="button" data-page="guard"><span aria-hidden="true">◉</span>Quantum Guard</button>
+      <button type="button" data-page="phishing"><span aria-hidden="true">◇</span>Phishing triage</button>
+      <button type="button" data-page="fraud"><span aria-hidden="true">◈</span>Fraud triage</button>
+      <button type="button" data-page="monitoring"><span aria-hidden="true">◈</span>Monitoring &amp; validation</button>
+      </details>
+      <p class="nav-group">WORKSPACE ADMIN</p>
+      <button type="button" data-page="manual"><span aria-hidden="true">◇</span>User manual</button>
+      <button type="button" data-page="account" id="account-nav"><span aria-hidden="true">◉</span><b id="account-label">Account</b></button>
+    </nav>
+    <div class="sidebar-footer"><p id="current-user"></p><button type="button" id="sign-out" class="secondary">Sign out</button></div>
+  </aside>
+  <main id="workspace" hidden>
+    <header class="page-header">
+      <div class="console-title"><span id="module-icon" aria-hidden="true">◫</span><h1 id="page-title">Overview</h1></div>
+      <button id="new-scan" type="button" class="primary">＋ New assessment</button>
+    </header>
+    <p id="alert" class="alert" role="status" hidden></p>
+    <aside id="assessment-progress" class="assessment-progress" hidden>
+      <strong>Assessment progress</strong>
+      <progress id="assessment-progress-bar" aria-label="Completed assessment steps"></progress>
+      <span id="assessment-progress-label" role="status"></span>
+    </aside>
+    <section id="overview">
+      <div class="hero console-hero">
+        <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-copy"><span class="ghana-colors" aria-hidden="true"><i></i><i></i><i></i></span>
+          <p class="eyebrow hero-brand">PQ-READY Ghana | A QAnanse Lab Initiative</p>
+          <h2>Post-Quantum<br>Readiness Assessment<br class="hero-break"> for Ghana</h2>
+          <p>Measure Ghana’s readiness for the post-quantum transition.</p>
+          <div class="actions hero-actions">
+            <button type="button" data-page="readiness" class="primary">Build readiness brief <span aria-hidden="true">→</span></button>
+            <button type="button" data-page="finance" class="light">Financial readiness <span aria-hidden="true">→</span></button>
+            <button type="button" id="demo" class="hero-example">Try university example</button>
+          </div>
+        </div>
+      </div>
+      <div id="metrics" class="metrics"></div>
+      <div class="overview-grid">
+        <section class="card latest-card"><div class="section-heading"><h2>Latest assessments</h2><button type="button" id="all-inventory" class="secondary">View inventory</button></div><div id="recent"></div></section>
+        <section class="card pulse-card"><h2>Evidence profile</h2><p class="quiet">Latest live TLS assessments</p><div id="overview-pulse"></div></section>
+      </div>
+    </section>
+    <section id="finance" hidden>
+      <section class="card finance-shell">
+        <div class="finance-banner">
+          <p class="eyebrow">PQ-READY GHANA</p>
+          <h2>Prepare your institution for post-quantum payments</h2>
+          <p>Identify critical services, agree who will lead the migration, and measure a 90-day pilot.</p>
+        </div>
+        <ol id="finance-steps" aria-label="Assessment steps">
+          <li><button type="button" data-finance-step="0" aria-current="step"><b aria-hidden="true">▤</b> <span>Inventory</span></button></li>
+          <li><button type="button" data-finance-step="1"><b aria-hidden="true">◇</b> <span>Board plan</span></button></li>
+          <li><button type="button" data-finance-step="2"><b aria-hidden="true">↗</b> <span>Pilot &amp; report</span></button></li>
+        </ol>
+        <form id="finance-form">
+          <div id="finance-step-body"></div>
+          <div class="actions finance-controls">
+            <button type="button" class="secondary" id="finance-back" hidden>Back</button>
+            <button type="submit" class="primary" id="finance-next">Save &amp; continue <span aria-hidden="true">→</span></button>
+            <button type="button" class="secondary" id="finance-save">Save draft</button>
+          </div>
+        </form>
+        <p id="finance-status" class="quiet" role="status"></p>
+      </section>
+      <section id="finance-report" class="card" hidden></section>
+    </section>
+    <section id="readiness" hidden>
+      <section class="card readiness-intro">
+        <div class="section-heading"><div><h2>Assess an organization</h2><p class="quiet">Build a Ghana readiness brief from saved evidence and a declared service scope.</p></div>
+          <button type="button" id="readiness-demo" class="secondary">View sample brief</button></div>
+        <form id="readiness-form">
+          <div class="readiness-inputs">
+            <label>Organization domain<input name="domain" maxlength="254" placeholder="example.edu.gh" required></label>
+            <label>Ghana sector context<select name="sector" required></select></label>
+          </div>
+          <details><summary>Define the service scope</summary>
+            <label>Approved endpoints, one per line<textarea name="services" maxlength="3000" rows="4" spellcheck="false" placeholder="https://portal.example.edu.gh&#10;smtp://mail.example.edu.gh:25&#10;ssh://access.example.edu.gh:22"></textarea></label>
+            <p class="quiet">Include web and mail services, plus known SSH or VPN services for coverage tracking. Direct TLS and PostgreSQL can also use saved assessments. This brief does not initiate service handshakes.</p>
+          </details>
+          <label class="check"><input type="checkbox" name="dns"> Resolve the domain and its www hostname using local DNS. I have approval to look up this scope.</label>
+          <button type="submit" class="primary">Generate readiness brief <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+      <div id="readiness-result" aria-live="polite"></div>
+    </section>
+    <section id="scan" hidden>
+      <section class="card">
+        <h2>Collect evidence</h2>
+        <form id="scan-form">
+          <label>Assessment type<select name="mode" id="mode"><option value="tls">Live TLS handshake</option><option value="source">Source & configuration files</option><option value="evidence">Import internal evidence</option></select></label>
+          <label id="target-label"><span>HTTPS URL or hostname</span><input name="asset" required maxlength="2048" placeholder="https://records.example.edu"></label>
+          <div class="fieldset" id="tls-fields">
+            <input type="hidden" name="remediationBaselineId">
+            <p id="remediation-baseline-note" class="quiet" hidden></p>
+            <label>Service protocol<select name="transport">
+              <option value="https">HTTPS</option><option value="tls">Direct TLS (specify port)</option>
+              <option value="smtp">SMTP STARTTLS</option><option value="imap">IMAP STARTTLS</option>
+              <option value="postgres">PostgreSQL TLS upgrade</option>
+            </select></label>
+            <label class="check"><input type="checkbox" name="extendedProfiles"> Also test P-256 / ML-KEM-768, P-384 / ML-KEM-1024 and standalone ML-KEM-1024.</label>
+            <p>Runs the three baseline TLS connections to the supplied host and port. The default, hybrid-only, and classical-only profiles report what each connection negotiated. HTTPS URL paths and query strings are ignored. Optional probes are reported separately from the baseline policy.</p>
+            <label class="check"><input type="checkbox" name="authorized" required> I am authorized to assess this endpoint.</label>
+            <label class="check"><input type="checkbox" name="requireHybrid"> Compare negotiated groups against a hybrid requirement.</label>
+            <label>Combined policy scope
+              <select name="policyScope">
+                <option value="hybrid-capable">Default and hybrid-only profiles</option>
+                <option value="all-profiles">All three baseline profiles, including classical-only</option>
+              </select>
+            </label>
+            <p>The policy requires both hybrid key exchange and a post-quantum server handshake signature. The classical-only compatibility probe is always shown.</p>
+          </div>
+          <div class="fieldset" id="source-fields" hidden>
+            <label>Source, configuration, or dependency manifests<input type="file" id="files" multiple></label>
+            <p>Select up to 60 text files. The workspace stores matched algorithm names and line locations.</p>
+          </div>
+          <div class="fieldset" id="evidence-fields" hidden>
+            <label>Evidence source<input name="source" placeholder="e.g. VPN configuration or managed KMS inventory" maxlength="160"></label>
+            <label>Observations JSON<textarea id="evidence" rows="10" spellcheck="false"></textarea></label>
+            <label>Compatibility or rollout notes<textarea name="notes" maxlength="1000" placeholder="Client versions, dependencies, validation results, or observed errors"></textarea></label>
+            <details><summary>Supported evidence fields</summary><p>Provide an array of objects with <code>algorithm</code>, <code>role</code>, <code>location</code>, <code>evidence</code>, and optional <code>confidence</code>. Roles include Key establishment, Authentication, Certificate signature, Signing, Key wrapping, Encryption, Hashing, Library, and Unclassified. Confidence defaults to Imported and can also be Inferred or Unverified.</p></details>
+          </div>
+          <details class="context"><summary>Standards and guidance profiles</summary><div id="scan-standards-options"></div></details>
+          <details class="context"><summary>Data sensitivity, ownership, and migration dependencies</summary><div id="scan-context" class="context-grid"></div></details>
+          <button type="submit" class="primary" id="submit-scan">Run assessment</button>
+        </form>
+      </section>
+    </section>
+    <section id="inventory" hidden>
+      <section class="card"><div class="section-heading"><h2>Assessment history</h2><a href="/api/reports/export" download class="secondary">Export history JSON</a></div>
+        <div class="filters">
+          <label>Search<input id="search" type="search" placeholder="Asset, algorithm, or owner"></label>
+          <label>Evidence type<select id="kind"><option value="">All types</option><option>HTTPS</option><option>Service TLS</option><option>Source</option><option>Imported</option><option>Example</option></select></label>
+          <label>Priority<select id="priority"><option value="">All priorities</option><option>High</option><option>Review</option><option>Needs evidence</option><option>Monitor</option></select></label>
+        </div>
+        <div id="inventory-list"></div>
+      </section>
+    </section>
+    <section id="fraud" hidden>
+      <section class="card" id="payment-lab">
+        <h2>Payment Resilience Lab</h2>
+        <p>Rehearse when to limit, review, pause, and reopen a payment route. Compare the same synthetic incident under classical, dual-signature, and post-quantum evidence policies.</p>
+        <details id="payment-lab-controls">
+          <summary>Configure and run a rehearsal</summary>
+          <form id="payment-form">
+            <div class="context-grid">
+              <label>Payment route<select name="route">
+                <option>Bank to wallet</option><option>Wallet to bank</option><option>Instant interbank</option><option>Wallet to wallet</option>
+              </select></label>
+              <label>Incident<select name="scenario">
+                <option>Compound</option><option>Normal</option><option>Fraud surge</option><option>Provider outage</option><option>Ledger disagreement</option>
+              </select></label>
+              <label>Replay seed<input name="seed" type="number" value="719" min="0" max="999999" required></label>
+              <label>Simulated report loss (%)<input name="dropout" type="number" value="10" min="0" max="100" required></label>
+              <label>Maximum delivery delay (minutes)<input name="delay" type="number" value="2" min="0" max="8" required></label>
+              <label>Reporting capacity (bytes/minute)<input name="bandwidth" type="number" value="12000" min="256" max="50000" required></label>
+              <label>Independent roles required<select name="quorum"><option>2</option><option>3</option></select></label>
+              <label>New evidence windows to relax controls<input name="recovery" type="number" value="3" min="2" max="5" required></label>
+            </div>
+            <fieldset>
+              <legend>Provider roles ready for ML-DSA-65</legend>
+              <label class="check"><input name="pqReady" type="checkbox" value="Sender" checked> Sender</label>
+              <label class="check"><input name="pqReady" type="checkbox" value="Receiver" checked> Receiver</label>
+              <label class="check"><input name="pqReady" type="checkbox" value="Switch"> Switch</label>
+            </fieldset>
+            <label class="check"><input name="retireClassical" type="checkbox"> Retire classical-only evidence</label>
+            <div class="actions">
+              <button type="submit">Run rehearsal</button>
+              <button type="button" id="payment-sign" class="secondary">Test local signatures</button>
+            </div>
+          </form>
+        </details>
+        <section id="payment-sign-result" aria-live="polite" hidden></section>
+        <section id="payment-replay-result" aria-live="polite" hidden></section>
+      </section>
+      <section class="card">
+        <details>
+          <summary>Check an activity export</summary>
+          <form id="fraud-activity">
+            <p>Paste CSV with <code>reference,entity,timestamp</code>. Use opaque IDs and timestamps with a UTC offset. Include up to 500 records from one source. Confirm duplicate references and activity spikes before adding them to an investigation.</p>
+            <label>Documented maximum events per entity in five minutes<input name="threshold" type="number" min="2" max="300" required></label>
+            <label>Activity CSV<textarea name="csv" rows="4" maxlength="64000" spellcheck="false" autocomplete="off" required></textarea></label>
+            <button type="submit" class="secondary">Check activity</button>
+            <output id="fraud-activity-result" aria-live="polite"></output>
+          </form>
+        </details>
+      </section>
+      <section class="card">
+        <h2>Assess a fraud concern</h2>
+        <p>Record what you verified, compare the models, and open an investigation if needed. Use an internal case reference and keep personal information and source records in your approved evidence store.</p>
+        <form id="fraud-form">
+          <div class="context-grid">
+            <label>Category<select name="family"></select></label>
+            <label>Analysis mode<select name="mode">
+              <option value="compare">Compare classical and quantum</option>
+              <option value="classical">Classical logistic regression</option>
+              <option value="quantum">Simulated quantum kernel</option>
+            </select></label>
+            <label>Internal case reference<input name="reference" maxlength="48" autocomplete="off" placeholder="e.g. CASE-2026-005"></label>
+          </div>
+          <div id="fraud-evidence" class="fraud-evidence"></div>
+          <div class="actions">
+            <button name="intent" value="preview" type="submit">Assess indicators</button>
+            <button name="intent" value="create" type="submit" class="secondary">Open case</button>
+            <button id="fraud-example" type="button" class="secondary">Load synthetic example</button>
+            <button id="fraud-edit-cancel" type="button" class="secondary" hidden>Exit reassessment</button>
+          </div>
+        </form>
+      </section>
+      <section id="fraud-result" class="card" hidden aria-live="polite"></section>
+      <section class="card">
+        <h2>Investigation queue</h2>
+        <p>Shows the 100 most recently opened cases shared in this workspace. Search for any case by its exported case ID.</p>
+        <form id="fraud-lookup" class="actions">
+          <label>Case ID<input name="id" maxlength="36" required autocomplete="off"></label>
+          <button type="submit" class="secondary">Find case</button>
+        </form>
+        <div id="fraud-cases"></div>
+      </section>
+    </section>
+    <section id="phishing" hidden>
+      <section class="card">
+        <h2>Check a suspicious message or link</h2>
+        <p>Review signs of impersonation and social engineering. Submitted links stay inactive, and message content is processed locally.</p>
+        <form id="phishing-form">
+          <label>Input type<select name="channel">
+            <option value="url">Single URL</option>
+            <option value="batch">Bulk URLs</option>
+            <option value="email">Email</option>
+            <option value="sms">SMS</option>
+            <option value="chat">Chat or social message</option>
+            <option value="qr">QR code</option>
+            <option value="voice">Voice call transcript</option>
+          </select></label>
+          <label id="phishing-email" hidden>Email file (.eml)<input type="file" name="eml" accept=".eml,message/rfc822"></label>
+          <label id="phishing-qr" hidden>QR image (PNG or JPEG)<input type="file" name="qr" accept="image/png,image/jpeg"></label>
+          <label><span id="phishing-text-label">URL</span><textarea name="text" rows="5" maxlength="120000" autocomplete="off" spellcheck="false"></textarea></label>
+          <div class="context-grid">
+            <label>Expected hostnames (optional)<input name="trusted" maxlength="4000" placeholder="e.g. university.example"></label>
+            <label>Watchlist hostnames (optional)<input name="watch" maxlength="4000" placeholder="e.g. hostname from your security team"></label>
+          </div>
+          <div class="actions">
+            <button type="submit">Analyse input</button>
+            <button type="button" id="phishing-example" class="secondary">Load example</button>
+          </div>
+        </form>
+      </section>
+      <section id="phishing-result" aria-live="polite" hidden></section>
+    </section>
+    <section id="guard" hidden>
+      <section class="card">
+        <h2>Release cases</h2>
+        <p>Choose the requirements for a specific release and environment. Quantum Guard checks their evidence and records independent review.</p>
+        <div id="guard-cases"></div>
+      </section>
+      <section id="guard-result" class="card" hidden></section>
+      <section class="card">
+        <details id="guard-builder">
+          <summary>Create a release case</summary>
+          <form id="guard-create">
+            <div class="context-grid">
+              <label>Release name<input name="title" maxlength="120" required></label>
+              <label>Release identifier<input name="release" maxlength="120" required></label>
+              <label>Environment<input name="environment" maxlength="120" required></label>
+            </div>
+            <label>Release artifact SHA-256<input name="artifactSHA256" pattern="[a-fA-F0-9]{64}" required></label>
+            <label>Start with requirements for<select id="guard-preset">
+              <option value="migration">TLS migration</option>
+              <option value="release">Software release</option>
+              <option value="workload">Quantum workload</option>
+              <option value="transition">Standalone post-quantum TLS</option>
+            </select></label>
+            <div id="guard-gates"></div>
+            <div class="actions"><button type="button" class="secondary" id="guard-add-gate">Add requirement</button>
+              <button type="submit" class="primary">Create case</button></div>
+          </form>
+        </details>
+      </section>
+    </section>
+    <section id="monitoring" hidden>
+      <section class="card">
+        <div class="section-heading"><h2>Scheduled TLS checks</h2><button class="secondary" id="refresh-monitor" type="button">Refresh results</button></div>
+        <div id="monitor-results" aria-live="polite"></div>
+        <details class="report-details"><summary>Start a check schedule</summary>
+          <p>Open a passing TLS assessment and download a monitor configuration. Run the command from an authorized host on the same network as the baseline. Repeat every 15 minutes with the command below, or omit the interval for a single run.</p>
+          <pre><code>py regression_watch.py run qananse-monitor.json --authorized --interval 900</code></pre>
+          <p>Leave the worker running while monitoring. It writes local results and alerts. Use <code>python3</code> on macOS and Linux.</p>
+        </details>
+      </section>
+      <section class="card">
+        <h2>Independent validation</h2>
+        <p>Collect new authorized client and path measurements, then use the protocol in <code>evaluation/FIELD_PROTOCOL.md</code> to freeze a fresh field set. Two independent reviewers label the blinded evidence before scoring. The existing demonstration results use controlled data.</p>
+        <pre><code>py evaluation/field_review.py template field-manifest.json</code></pre>
+      </section>
+      <section class="card">
+        <h2>Client and network evidence</h2>
+        <p>Run the collector from the device and network you want to assess. The browser option uses a fresh Chromium-family connection. The OpenSSL option can also export a complete path assessment for review.</p>
+        <pre><code>py client_observe.py https://service.example client.json --network "Campus lab" --authorized</code></pre>
+        <p>See the bundled README for browser setup, signing and importing observations.</p>
+      </section>
+    </section>
+    <section id="benchmark" hidden>
+      <section class="card feature-panel">
+        <h2>Compare two rollout configurations</h2>
+        <p>See which client and network profiles meet your rollout targets. Import paired measurements from authorized test systems or run a synthetic Ghana university scenario.</p>
+        <form id="benchmark-form">
+          <div class="context-grid">
+            <label>Protection to verify<select name="target">
+              <option value="hybrid-key-exchange">Hybrid key exchange</option>
+              <option value="post-quantum-key-exchange">Post-quantum key exchange</option>
+              <option value="post-quantum-server-authentication">Post-quantum server authentication</option>
+            </select></label>
+            <label>Minimum paired trials<input name="minPairs" type="number" min="20" max="5000" value="60" required></label>
+            <label>Verified connections target (%)<input name="minSuccessPct" type="number" min="50" max="99.99" step="0.01" value="95" required></label>
+            <label>Protected connections target (%)<input name="minProtectedPct" type="number" min="50" max="99.99" step="0.01" value="90" required></label>
+            <label>Proposed p95 time limit (ms)<input name="maxP95Ms" type="number" min="1" max="120000" value="450" required></label>
+          </div>
+          <label>Paired measurements JSON<input name="datasetFile" type="file" accept=".json,application/json"></label>
+          <div class="actions">
+            <button class="primary" type="submit" value="sample">Run synthetic example</button>
+            <button class="secondary" type="submit" value="import">Evaluate imported data</button>
+            <button class="secondary" type="button" id="benchmark-template">Download input template</button>
+          </div>
+        </form>
+        <p id="benchmark-message" class="quiet" role="status"></p>
+        <details class="report-details"><summary>Input format and collection guidance</summary>
+          <p>Use the JSON template. Pair baseline and proposed connections from the same representative client and network profile. Record verified TLS success and connection time. Mark <code>pqc</code> true only when the proposed connection succeeded and negotiated your intended method. For failed attempts, use <code>ms: null</code> and <code>pqc: false</code> on the proposed side.</p>
+          <p>Allowed client labels <code>campus-desktop</code>, <code>older-android</code>, <code>branch-gateway</code>, <code>modern-mobile</code>, <code>other</code>. Allowed network labels <code>campus-wired</code>, <code>mobile-constrained</code>, <code>branch-wan</code>, <code>other</code>.</p>
+          <p>Use only cohort labels and measured or simulated network characteristics. Keep partner names, domains, addresses, and user identifiers out of the file. Review aggregates with partners before sharing them publicly.</p>
+        </details>
+      </section>
+      <div id="benchmark-result"></div>
+    </section>
+    <section id="report" hidden></section>
+    <section id="account" hidden>
+      <section id="user-admin" hidden>
+        <section class="card">
+          <h2>Add a user</h2>
+          <form id="add-user">
+            <div class="context-grid">
+              <label>Username<input name="username" autocomplete="off" required minlength="3" maxlength="64"></label>
+              <label>Initial password<input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+              <label>Role<select name="role"><option>Analyst</option><option>Administrator</option></select></label>
+            </div>
+            <p class="quiet">Analysts assess assets and manage reports. Administrators can also add or disable users and review activity. Ask new users to change their initial password after signing in.</p>
+            <button type="submit" class="primary">Add user</button>
+          </form>
+          <h3 class="account-subheading">Workspace users</h3>
+          <div id="users-list"></div>
+        </section>
+        <section class="card">
+          <div class="section-heading"><h2>Activity log</h2><button type="button" id="refresh-activity" class="secondary">Refresh</button></div>
+          <label>Filter by user<select id="activity-user"><option value="">All users</option></select></label>
+          <p class="quiet">Shows the latest 300 matching events.</p>
+          <div id="activity-list"></div>
+        </section>
+      </section>
+      <section class="card">
+        <h2>Change your password</h2>
+        <form id="change-password">
+          <div class="context-grid">
+            <label>Current password<input name="current" type="password" autocomplete="current-password" required maxlength="128"></label>
+            <label>New password<input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+          </div>
+          <button type="submit" class="primary">Change password</button>
+        </form>
+      </section>
+    </section>
+    <section id="manual" hidden>
+      <section class="card">
+        <h2>Build a Ghana readiness brief</h2>
+        <p>Choose <strong>Ghana readiness</strong>, enter your domain and define the services you are approved to assess. Generate a brief, then use each endpoint’s action to collect missing evidence. For a quick walkthrough with no lookups, select <strong>View sample brief</strong>.</p>
+        <p>Read the coverage count alongside the percentage. Check each report’s client profiles and observation date, then use the migration plan to prioritize follow-up.</p>
+        <button type="button" class="secondary" data-page="readiness">Open Ghana readiness</button>
+      </section>
+      <section class="card">
+        <h2>Review a fraud concern</h2>
+        <p>Open <strong>Fraud triage</strong>, select a category and mark indicators as observed, checked and absent, or unknown. Use the response checklist to record what your team has done. Open a case with an internal reference if the review needs tracking.</p>
+        <p>Model scores require all checks to be marked. Both models use synthetic training scenarios. Treat their scores as review signals and use your investigation to determine outcomes.</p>
+        <p>Use <strong>Payment Resilience Lab</strong> inside Fraud triage to rehearse recovery under three signature profiles. Compare their evidence coverage and timing. From an open fraud case, you can record a rehearsal summary for discussion.</p>
+        <p>For a suspected cyber incident in Ghana, use your organization’s escalation procedure and the official <a href="https://www.csa.gov.gh/report" target="_blank" rel="noopener noreferrer">CSA Ghana incident reporting page</a> where applicable.</p>
+        <button type="button" class="secondary" data-page="fraud">Open fraud triage</button>
+      </section>
+      <section class="card">
+        <h2>Check for phishing</h2>
+        <p>Open <strong>Phishing triage</strong>, choose an input type, and paste the material or select an email or QR image. Add official hostnames for the organization you expect to hear from. Add watchlist hostnames when your security team has shared known indicators.</p>
+        <p>Read the verdict, observed indicators, evidence gaps, and next action. The workspace records that you ran triage. The message contents are not saved to the activity log. Download the results for your case notes if needed.</p>
+        <button type="button" class="secondary" data-page="phishing">Open phishing triage</button>
+      </section>
+      <section class="card">
+        <h2>Sign in and manage users</h2>
+        <p>On the first launch, enter the setup code printed in the app terminal and create the administrator account. Use an individual account for each person who uses this local workspace.</p>
+        <p>As an administrator, open <strong>Users &amp; activity</strong> to add accounts, disable or enable access, or filter the activity log by user. Analysts can use the shared assessment workspace and change their own password in <strong>Account</strong>. Sign out when you finish.</p>
+      </section>
+      <section class="card">
+        <h2>Get started</h2>
+        <ol class="manual-steps">
+          <li>From <strong>Overview</strong>, select <strong>Load university portal example</strong> to see a sample assessment and decision report.</li>
+          <li>Select <strong>New assessment</strong> and choose how to collect evidence.</li>
+          <li>Open <strong>Data sensitivity, ownership, and migration dependencies</strong> to enter the owner, data sensitivity, exposure, required protection lifetime, and any dependencies. Then select <strong>Run assessment</strong>.</li>
+        </ol>
+        <div class="actions"><button type="button" class="secondary" data-page="overview">Open overview</button>
+        <button type="button" class="primary" data-page="scan">Start assessment</button></div>
+      </section>
+      <section class="card">
+        <h2>Choose an assessment type</h2>
+        <dl class="manual-list">
+          <div><dt>Live TLS handshake</dt><dd>Choose the service protocol, enter the authorized host and port or HTTPS URL, and confirm authorization. OpenSSL 3.5 or later must be on PATH for the hybrid profile. The assessment checks selected TLS handshakes at that host and port. Choose which profiles count toward the combined verdict. Use the hybrid-requirement checkbox when you also want a migration finding for classical key exchange.</dd></div>
+          <div><dt>Source &amp; configuration files</dt><dd>Enter an asset name and select up to 60 text files, 1 MB combined. Results are text matches. Confirm that the relevant code or configuration is active.</dd></div>
+          <div><dt>Import internal evidence</dt><dd>Enter the asset name and evidence source. Paste a JSON array of observations that uses the sample format below. Supported roles and confidence labels are listed on the assessment form.</dd></div>
+        </dl>
+        <details><summary>Example import</summary><pre><code>[
+  {
+    "algorithm": "RSA",
+    "role": "Key wrapping",
+    "location": "Backup service",
+    "evidence": "KMS inventory identifies RSA wrapping for the active backup key."
+  }
+]</code></pre></details>
+      </section>
+      <section class="card">
+        <h2>Use the security action plan</h2>
+        <ol class="manual-steps">
+          <li>Start with <strong>Address first</strong>. Give each action to the team responsible for the asset.</li>
+          <li>Review <strong>Plan next</strong> for follow-up work and <strong>Check what’s missing</strong> for evidence to collect.</li>
+          <li>Follow the numbered steps in each action. Use <strong>How to check</strong> to verify the result, then select <strong>Record follow-up</strong> to save the outcome.</li>
+        </ol>
+        <p>Choose framework editions in <strong>Standards and guidance profiles</strong>. On a saved report, open <strong>Assessment profiles</strong> to change the selection or cite evidence for a review item. The printed report and JSON show each source, edition, check, and verdict. A NIST profile records algorithm evidence and a separate implementation review.</p>
+        <p>For live TLS, choose HTTPS, direct TLS, SMTP STARTTLS, IMAP STARTTLS, or PostgreSQL TLS upgrade. Optional probes add more key-exchange groups. Under certificate-path evidence, you can supply signed OCSP responses as one base64-encoded DER response per line, ordered from the leaf towards the trust anchor.</p>
+        <p>The independent validation workflow in <code>evaluation/field_review.py</code> prepares blinded cases from saved TLS exports. It produces a score after the review and adjudication stages. The Ghana demonstration uses synthetic samples.</p>
+        <p>Open <strong>Technical evidence</strong> to see what the action is based on. <strong>Print / Save PDF</strong> prints the QAnanse Lab action plan and any finding evidence you opened. The full JSON includes all evidence.</p>
+      </section>
+      <section class="card">
+        <h2>Track changes and verify fixes</h2>
+        <ol class="manual-steps">
+          <li>Open <strong>Inventory &amp; migration</strong>, select an assessment and fill in the migration record with an owner, target date, state and decision note.</li>
+          <li>Select <strong>Assess again</strong> after a change and review the differences and profile status. An observation can disappear when a check is incomplete.</li>
+          <li>Record what was verified and save the migration record. Use <strong>Export CBOM</strong> for the algorithm inventory and <strong>Export report JSON</strong> for the full assessment and findings.</li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2>Check a quantum-safe claim</h2>
+        <p>Open an assessment and select <strong>Check a claim</strong>. Paste short statements about key exchange, server authentication, client coverage, or internal links for that asset. Review each verdict and its evidence. Use the suggested wording as a scoped statement about the tested connection. Its plain-English explanation separates encryption setup from server identity. When the administrator configures GPT, a short GPT summary appears automatically for live HTTPS findings. Choose <strong>Check and save</strong> to compare verdicts after a new assessment of the same asset and type.</p>
+      </section>
+      <section class="card">
+        <h2>Use the Ghana Readiness Benchmark</h2>
+        <p>Open <strong>Ghana Benchmark</strong> and run the synthetic example to see how decisions differ by profile. For partner measurements, download the template, record paired results from authorized testing, then import the JSON. Review the policy, reasons, and confidence intervals before downloading the aggregate file.</p>
+      </section>
+      <section class="card">
+        <h2>Troubleshooting</h2>
+        <dl class="manual-list">
+          <div><dt>The dashboard will not open</dt><dd>Keep the terminal running and visit the address printed after launching <code>py app.py</code> on Windows or <code>python3 app.py</code> on macOS or Linux.</dd></div>
+          <div><dt>The hybrid profile is unavailable</dt><dd>Run <code>openssl version</code> in the same terminal. Verify that a compatible OpenSSL executable is on PATH, then restart the app and reassess.</dd></div>
+          <div><dt>Certificate verification fails</dt><dd>Review the exact error and the intended trust store. If the asset uses a private CA, configure the expected trust before reassessing.</dd></div>
+        </dl>
+      </section>
+    </section>
+    <template id="context-fields">
+      <label>Asset owner<input name="owner" maxlength="160" placeholder="Team or contact"></label>
+      <label>Data protected<input name="dataType" maxlength="160" placeholder="e.g. Student records"></label>
+      <label>Data sensitivity<select name="sensitivity"><option>Unknown</option><option>Public</option><option>Internal</option><option>Confidential</option><option>Restricted</option></select></label>
+      <label>Exposure<select name="exposure"><option>Unknown</option><option>Internal</option><option>Internet-facing</option></select></label>
+      <label>Protection lifetime in years<input name="years" type="number" min="0" max="100" step="1"></label>
+      <label>Migration effort<select name="effort"><option>Unknown</option><option>Low</option><option>Medium</option><option>High</option></select></label>
+      <label>Dependencies or blockers<textarea name="dependency" maxlength="500" rows="2" placeholder="Client, vendor, gateway, trust store, or hardware"></textarea></label>
+      <label>Validation plan<textarea name="validation" maxlength="500" rows="2" placeholder="What will confirm the upgrade?"></textarea></label>
+      <label>Target date<input name="due" type="date"></label>
+    </template>
+  </main>
+</body>
+</html>

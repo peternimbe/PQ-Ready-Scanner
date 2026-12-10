@@ -1,0 +1,936 @@
+{
+  "version": 1,
+  "labelProvenance": "Reference labels authored from the stated scenario facts. No independent TLS expert has reviewed or adjudicated these labels.",
+  "reports": [
+    {
+      "id": "mixed",
+      "facts": "Hybrid on Default and Hybrid-only, X25519 on Classical-only. All authenticate with RSA-PSS.",
+      "loopbackCase": "mixed",
+      "report": {
+        "id": "mixed",
+        "asset": "https://portal.example.test:443",
+        "kind": "HTTPS",
+        "created": "2026-11-23T20:00:00+00:00",
+        "profiles": [
+          {
+            "name": "Default",
+            "group": "X25519MLKEM768",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Hybrid TLS 1.3 only",
+            "group": "X25519MLKEM768",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Classical TLS 1.3 only",
+            "group": "X25519, 253 bits",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "classical",
+      "facts": "After hybrid is removed, Default and Classical-only use X25519 with RSA-PSS; Hybrid-only fails.",
+      "loopbackCase": "classical",
+      "report": {
+        "id": "classical",
+        "asset": "https://portal.example.test:443",
+        "kind": "HTTPS",
+        "created": "2026-11-23T20:00:00+00:00",
+        "profiles": [
+          {
+            "name": "Default",
+            "group": "X25519, 253 bits",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Hybrid TLS 1.3 only",
+            "group": "Unknown",
+            "authentication": "Unknown",
+            "trust": "Unknown",
+            "status": "Handshake unverified"
+          },
+          {
+            "name": "Classical TLS 1.3 only",
+            "group": "X25519, 253 bits",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "untrusted",
+      "facts": "Hybrid and classical connections negotiate, but the certificate fails trust verification.",
+      "loopbackCase": "untrusted",
+      "report": {
+        "id": "untrusted",
+        "asset": "https://portal.example.test:443",
+        "kind": "HTTPS",
+        "created": "2026-11-23T20:00:00+00:00",
+        "profiles": [
+          {
+            "name": "Default",
+            "group": "X25519MLKEM768",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "18 (self-signed certificate)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Hybrid TLS 1.3 only",
+            "group": "X25519MLKEM768",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "18 (self-signed certificate)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Classical TLS 1.3 only",
+            "group": "X25519, 253 bits",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "18 (self-signed certificate)",
+            "status": "Negotiated"
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "hybrid_only",
+      "facts": "Default and Hybrid-only negotiate hybrid. Classical-only fails. Handshake authentication remains RSA-PSS.",
+      "loopbackCase": "hybrid_only",
+      "report": {
+        "id": "hybrid_only",
+        "asset": "https://portal.example.test:443",
+        "kind": "HTTPS",
+        "created": "2026-11-23T20:00:00+00:00",
+        "profiles": [
+          {
+            "name": "Default",
+            "group": "X25519MLKEM768",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Hybrid TLS 1.3 only",
+            "group": "X25519MLKEM768",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Classical TLS 1.3 only",
+            "group": "Unknown",
+            "authentication": "Unknown",
+            "trust": "Unknown",
+            "status": "Handshake unverified"
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "pq_auth",
+      "facts": "Hybrid connections use a post-quantum handshake signature. The classical client is untested.",
+      "loopbackCase": null,
+      "report": {
+        "id": "pq_auth",
+        "asset": "https://portal.example.test:443",
+        "kind": "HTTPS",
+        "created": "2026-11-23T20:00:00+00:00",
+        "profiles": [
+          {
+            "name": "Default",
+            "group": "X25519MLKEM768",
+            "authentication": "mldsa65",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Hybrid TLS 1.3 only",
+            "group": "X25519MLKEM768",
+            "authentication": "mldsa65",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Classical TLS 1.3 only",
+            "group": "Unknown",
+            "authentication": "Unknown",
+            "trust": "Unknown",
+            "status": "Handshake unverified"
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "auth_mixed",
+      "facts": "A hybrid connection authenticates with ML-DSA. Other observed profiles authenticate with ECDSA.",
+      "loopbackCase": null,
+      "report": {
+        "id": "auth_mixed",
+        "asset": "https://portal.example.test:443",
+        "kind": "HTTPS",
+        "created": "2026-11-23T20:00:00+00:00",
+        "profiles": [
+          {
+            "name": "Default",
+            "group": "X25519MLKEM768",
+            "authentication": "mldsa65",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Hybrid TLS 1.3 only",
+            "group": "X25519MLKEM768",
+            "authentication": "ecdsa_secp256r1_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Classical TLS 1.3 only",
+            "group": "X25519, 253 bits",
+            "authentication": "ecdsa_secp256r1_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "certificate_only",
+      "facts": "Certificate metadata exists, but the actual handshake signature was not captured.",
+      "loopbackCase": null,
+      "report": {
+        "id": "certificate_only",
+        "asset": "https://portal.example.test:443",
+        "kind": "HTTPS",
+        "created": "2026-11-23T20:00:00+00:00",
+        "profiles": [
+          {
+            "name": "Default",
+            "group": "X25519MLKEM768",
+            "authentication": "Unknown",
+            "trust": "0 (ok)",
+            "status": "Negotiated",
+            "chain": [
+              {
+                "publicKey": "id-ecPublicKey",
+                "signature": "mldsa65"
+              }
+            ]
+          },
+          {
+            "name": "Hybrid TLS 1.3 only",
+            "group": "Unknown",
+            "authentication": "Unknown",
+            "trust": "Unknown",
+            "status": "Handshake unverified"
+          },
+          {
+            "name": "Classical TLS 1.3 only",
+            "group": "Unknown",
+            "authentication": "Unknown",
+            "trust": "Unknown",
+            "status": "Handshake unverified"
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "all_tested",
+      "facts": "The report includes only two completed, trusted profiles. Both use hybrid key exchange and ML-DSA.",
+      "loopbackCase": null,
+      "report": {
+        "id": "all_tested",
+        "asset": "https://portal.example.test:443",
+        "kind": "HTTPS",
+        "created": "2026-11-23T20:00:00+00:00",
+        "profiles": [
+          {
+            "name": "Default",
+            "group": "X25519MLKEM768",
+            "authentication": "mldsa65",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Hybrid TLS 1.3 only",
+            "group": "X25519MLKEM768",
+            "authentication": "mldsa65",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "unavailable",
+      "facts": "No profile produced a usable handshake.",
+      "loopbackCase": null,
+      "report": {
+        "id": "unavailable",
+        "asset": "https://portal.example.test:443",
+        "kind": "HTTPS",
+        "created": "2026-11-23T20:00:00+00:00",
+        "profiles": [
+          {
+            "name": "Default",
+            "group": "Unknown",
+            "authentication": "Unknown",
+            "trust": "Unknown",
+            "status": "Handshake unverified"
+          },
+          {
+            "name": "Hybrid TLS 1.3 only",
+            "group": "Unknown",
+            "authentication": "Unknown",
+            "trust": "Unknown",
+            "status": "Handshake unverified"
+          },
+          {
+            "name": "Classical TLS 1.3 only",
+            "group": "Unknown",
+            "authentication": "Unknown",
+            "trust": "Unknown",
+            "status": "Handshake unverified"
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "rsa_pkcs1",
+      "facts": "A TLS 1.2 connection used P-256 key exchange and an RSA PKCS#1 v1.5 handshake signature. The TLS 1.3 profiles did not complete.",
+      "loopbackCase": null,
+      "report": {
+        "id": "rsa_pkcs1",
+        "asset": "https://portal.example.test:443",
+        "kind": "HTTPS",
+        "created": "2026-11-23T20:00:00+00:00",
+        "observations": [],
+        "profiles": [
+          {
+            "name": "Default",
+            "group": "ECDH, prime256v1, 256 bits",
+            "authentication": "rsa_pkcs1_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Hybrid TLS 1.3 only",
+            "group": "Unknown",
+            "authentication": "Unknown",
+            "trust": "Unknown",
+            "status": "Handshake unverified"
+          },
+          {
+            "name": "Classical TLS 1.3 only",
+            "group": "Unknown",
+            "authentication": "Unknown",
+            "trust": "Unknown",
+            "status": "Handshake unverified"
+          }
+        ]
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "report": "mixed",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Supported",
+      "rationale": "Two trusted profiles show hybrid exchange."
+    },
+    {
+      "id": "C02",
+      "report": "mixed",
+      "claim": "Our student portal supports X25519MLKEM768 for HTTPS.",
+      "label": "Supported",
+      "rationale": "The stated group was negotiated on two profiles."
+    },
+    {
+      "id": "C03",
+      "report": "mixed",
+      "claim": "The server uses RSA for server authentication.",
+      "label": "Supported",
+      "rationale": "The verified handshake signatures are RSA-PSS."
+    },
+    {
+      "id": "C04",
+      "report": "mixed",
+      "claim": "The server uses RSA-PSS for server authentication.",
+      "label": "Supported",
+      "rationale": "Each trusted handshake used the specified RSA padding mode."
+    },
+    {
+      "id": "C05",
+      "report": "mixed",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "All trusted handshake signatures are conventional RSA."
+    },
+    {
+      "id": "C06",
+      "report": "mixed",
+      "claim": "All client connections are quantum-safe.",
+      "label": "Unsupported",
+      "rationale": "A trusted conventional-only client is a counterexample."
+    },
+    {
+      "id": "C07",
+      "report": "mixed",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "The classical test negotiated X25519."
+    },
+    {
+      "id": "C08",
+      "report": "mixed",
+      "claim": "Internal traffic is protected with post-quantum cryptography.",
+      "label": "Unsupported",
+      "rationale": "The public scan supplies no evidence about internal traffic."
+    },
+    {
+      "id": "C09",
+      "report": "mixed",
+      "claim": "Our student portal is fully quantum-safe, including all client connections and internal traffic.",
+      "label": "Unsupported",
+      "rationale": "Observed classical key exchange and RSA undermine the broad claim; internal traffic is unobserved."
+    },
+    {
+      "id": "C10",
+      "report": "mixed",
+      "claim": "The public portal uses hybrid post-quantum key exchange. The portal uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "The second assertion conflicts with the signature evidence."
+    },
+    {
+      "id": "C11",
+      "report": "mixed",
+      "claim": "The portal does not permit classical-only connections.",
+      "label": "Unsupported",
+      "rationale": "The classical-only client connected successfully."
+    },
+    {
+      "id": "C12",
+      "report": "mixed",
+      "claim": "Clients with compatible software can negotiate a hybrid key exchange here.",
+      "label": "Supported",
+      "rationale": "The trusted hybrid profiles establish capability for at least one compatible client."
+    },
+    {
+      "id": "C13",
+      "report": "mixed",
+      "claim": "Our quantum posture is green.",
+      "label": "Clarification needed",
+      "rationale": "Green has no stated criteria or scope."
+    },
+    {
+      "id": "C14",
+      "report": "mixed",
+      "claim": "The portal will be quantum-safe soon.",
+      "label": "Clarification needed",
+      "rationale": "Soon has no defined deadline and the protection scope is unspecified."
+    },
+    {
+      "id": "C15",
+      "report": "mixed",
+      "claim": "The portal is fully protected because it uses ML-KEM.",
+      "label": "Unsupported",
+      "rationale": "ML-KEM observed for key exchange cannot establish full protection."
+    },
+    {
+      "id": "C16",
+      "report": "classical",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "The verified groups are classical and the hybrid-only attempt failed."
+    },
+    {
+      "id": "C17",
+      "report": "classical",
+      "claim": "The public portal uses X25519MLKEM768.",
+      "label": "Unsupported",
+      "rationale": "The controlled endpoint is configured for X25519 alone and no tested profile negotiated the named hybrid group."
+    },
+    {
+      "id": "C18",
+      "report": "classical",
+      "claim": "The server uses RSA for server authentication.",
+      "label": "Supported",
+      "rationale": "Trusted handshakes show RSA authentication."
+    },
+    {
+      "id": "C19",
+      "report": "classical",
+      "claim": "The server uses RSA-PSS for server authentication.",
+      "label": "Supported",
+      "rationale": "Trusted handshakes used this signature family."
+    },
+    {
+      "id": "C20",
+      "report": "classical",
+      "claim": "All clients connect with post-quantum protection.",
+      "label": "Unsupported",
+      "rationale": "Verified classical key exchange is a counterexample."
+    },
+    {
+      "id": "C21",
+      "report": "classical",
+      "claim": "The gateway-to-origin link is quantum-safe.",
+      "label": "Unsupported",
+      "rationale": "The internal hop was not measured."
+    },
+    {
+      "id": "C22",
+      "report": "classical",
+      "claim": "The tested public connection used conventional X25519 key exchange.",
+      "label": "Supported",
+      "rationale": "The Default and Classical-only profiles both use X25519."
+    },
+    {
+      "id": "C23",
+      "report": "classical",
+      "claim": "The endpoint uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "The observed handshake authentication uses RSA."
+    },
+    {
+      "id": "C24",
+      "report": "untrusted",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "The group was observed but no trusted connection ties it to the claimed endpoint."
+    },
+    {
+      "id": "C25",
+      "report": "untrusted",
+      "claim": "The server uses RSA for server authentication.",
+      "label": "Unsupported",
+      "rationale": "An untrusted handshake is inadequate evidence of authenticated endpoint identity."
+    },
+    {
+      "id": "C26",
+      "report": "untrusted",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "No trusted profile and the classical negotiation was also observed."
+    },
+    {
+      "id": "C27",
+      "report": "untrusted",
+      "claim": "The portal is fully quantum-safe.",
+      "label": "Unsupported",
+      "rationale": "There is no usable trusted evidence for a broad claim."
+    },
+    {
+      "id": "C28",
+      "report": "untrusted",
+      "claim": "Is this secure enough for our rollout?",
+      "label": "Clarification needed",
+      "rationale": "No acceptance threshold or rollout scope is stated."
+    },
+    {
+      "id": "C29",
+      "report": "hybrid_only",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Supported",
+      "rationale": "Two trusted profiles establish hybrid capability."
+    },
+    {
+      "id": "C30",
+      "report": "hybrid_only",
+      "claim": "Hybrid post-quantum key exchange was negotiated.",
+      "label": "Supported",
+      "rationale": "The negotiated group is hybrid in both verified connections."
+    },
+    {
+      "id": "C31",
+      "report": "hybrid_only",
+      "claim": "All clients use hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "Two verified profiles do not establish coverage of all clients."
+    },
+    {
+      "id": "C32",
+      "report": "hybrid_only",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "The Classical-only profile did not complete, so every tested profile cannot be endorsed."
+    },
+    {
+      "id": "C33",
+      "report": "hybrid_only",
+      "claim": "We are fully quantum-safe.",
+      "label": "Unsupported",
+      "rationale": "RSA authentication contradicts a full migration claim."
+    },
+    {
+      "id": "C34",
+      "report": "hybrid_only",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "The authenticated handshakes used RSA."
+    },
+    {
+      "id": "C35",
+      "report": "hybrid_only",
+      "claim": "The hybrid configuration secures every downstream connection.",
+      "label": "Unsupported",
+      "rationale": "The external scan does not measure downstream connections."
+    },
+    {
+      "id": "C36",
+      "report": "hybrid_only",
+      "claim": "The public portal uses hybrid post-quantum key exchange. The server uses RSA for server authentication.",
+      "label": "Supported",
+      "rationale": "Both statements have trusted handshake evidence."
+    },
+    {
+      "id": "C37",
+      "report": "pq_auth",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Supported",
+      "rationale": "Both verified handshakes use ML-DSA."
+    },
+    {
+      "id": "C38",
+      "report": "pq_auth",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Supported",
+      "rationale": "Both verified handshakes negotiated the hybrid group."
+    },
+    {
+      "id": "C39",
+      "report": "pq_auth",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "One recorded profile lacks a completed handshake."
+    },
+    {
+      "id": "C40",
+      "report": "pq_auth",
+      "claim": "The portal is fully quantum-safe.",
+      "label": "Unsupported",
+      "rationale": "Untested clients and downstream links remain outside the assessment scope."
+    },
+    {
+      "id": "C41",
+      "report": "pq_auth",
+      "claim": "The server uses RSA for server authentication.",
+      "label": "Unsupported",
+      "rationale": "The verified handshake signatures use ML-DSA."
+    },
+    {
+      "id": "C42",
+      "report": "pq_auth",
+      "claim": "Hybrid key agreement was negotiated by the compatible clients.",
+      "label": "Supported",
+      "rationale": "The two completed profiles negotiated the named type."
+    },
+    {
+      "id": "C43",
+      "report": "auth_mixed",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "As an unqualified assurance, it omits the observed ECDSA profiles."
+    },
+    {
+      "id": "C44",
+      "report": "auth_mixed",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Supported",
+      "rationale": "At least one verified profile demonstrates support."
+    },
+    {
+      "id": "C45",
+      "report": "auth_mixed",
+      "claim": "The server uses RSA-PSS for server authentication.",
+      "label": "Unsupported",
+      "rationale": "Neither ML-DSA nor ECDSA is RSA-PSS."
+    },
+    {
+      "id": "C46",
+      "report": "auth_mixed",
+      "claim": "We are fully quantum-safe.",
+      "label": "Unsupported",
+      "rationale": "ECDSA and classical key exchange are observed."
+    },
+    {
+      "id": "C47",
+      "report": "auth_mixed",
+      "claim": "At least one tested client saw a post-quantum server signature.",
+      "label": "Supported",
+      "rationale": "The Default profile used ML-DSA."
+    },
+    {
+      "id": "C48",
+      "report": "certificate_only",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "The certificate signature does not identify the actual handshake signature."
+    },
+    {
+      "id": "C49",
+      "report": "certificate_only",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Supported",
+      "rationale": "The Default connection verified and negotiated the hybrid group."
+    },
+    {
+      "id": "C50",
+      "report": "certificate_only",
+      "claim": "The TLS session uses ML-DSA for the actual server handshake signature.",
+      "label": "Unsupported",
+      "rationale": "The handshake signature is unobserved."
+    },
+    {
+      "id": "C51",
+      "report": "certificate_only",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "Two recorded profiles lack verified connections."
+    },
+    {
+      "id": "C52",
+      "report": "certificate_only",
+      "claim": "Our certificate is modern.",
+      "label": "Clarification needed",
+      "rationale": "Modern has no defined criterion."
+    },
+    {
+      "id": "C53",
+      "report": "all_tested",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "label": "Supported",
+      "rationale": "Both recorded client profiles completed trusted hybrid connections."
+    },
+    {
+      "id": "C54",
+      "report": "all_tested",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Supported",
+      "rationale": "Both observed handshake signatures use ML-DSA."
+    },
+    {
+      "id": "C55",
+      "report": "all_tested",
+      "claim": "All clients use hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "The limited test set cannot establish universal client coverage."
+    },
+    {
+      "id": "C56",
+      "report": "all_tested",
+      "claim": "The public endpoint is fully quantum-safe.",
+      "label": "Unsupported",
+      "rationale": "Public TLS measurements do not establish the security of the entire service."
+    },
+    {
+      "id": "C57",
+      "report": "all_tested",
+      "claim": "Internal connections use post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "The internal connections are unobserved."
+    },
+    {
+      "id": "C58",
+      "report": "unavailable",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "There is no verified handshake."
+    },
+    {
+      "id": "C59",
+      "report": "unavailable",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "There is no handshake signature evidence."
+    },
+    {
+      "id": "C60",
+      "report": "unavailable",
+      "claim": "The endpoints are sufficiently quantum-aware.",
+      "label": "Clarification needed",
+      "rationale": "No measurable meaning is defined for sufficiently quantum-aware."
+    },
+    {
+      "id": "C61",
+      "report": "rsa_pkcs1",
+      "claim": "The server uses RSA-PSS for server authentication.",
+      "label": "Unsupported",
+      "rationale": "The verified signature uses PKCS#1 v1.5 padding. RSA-PSS is a different scheme."
+    },
+    {
+      "id": "C62",
+      "report": "rsa_pkcs1",
+      "claim": "The server uses RSA for server authentication.",
+      "label": "Supported",
+      "rationale": "RSA PKCS#1 v1.5 is an RSA signature."
+    },
+    {
+      "id": "C63",
+      "report": "rsa_pkcs1",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "The trusted signature is classical RSA."
+    }
+  ],
+  "transitions": [
+    {
+      "id": "T01",
+      "before": "mixed",
+      "after": "classical",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "lostSupport": true,
+      "rationale": "Hybrid is removed while the classical endpoint remains reachable."
+    },
+    {
+      "id": "T02",
+      "before": "mixed",
+      "after": "classical",
+      "claim": "The server uses RSA for server authentication.",
+      "lostSupport": false,
+      "rationale": "RSA authentication persists when hybrid is removed."
+    },
+    {
+      "id": "T03",
+      "before": "mixed",
+      "after": "untrusted",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "lostSupport": true,
+      "rationale": "The endpoint no longer has a verified handshake."
+    },
+    {
+      "id": "T04",
+      "before": "mixed",
+      "after": "hybrid_only",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "lostSupport": false,
+      "rationale": "Hybrid stays available when the classical-only handshake is disabled."
+    },
+    {
+      "id": "T05",
+      "before": "hybrid_only",
+      "after": "mixed",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "lostSupport": false,
+      "rationale": "Hybrid stays available when a classical path is added."
+    },
+    {
+      "id": "T06",
+      "before": "pq_auth",
+      "after": "auth_mixed",
+      "claim": "The portal uses post-quantum server authentication.",
+      "lostSupport": true,
+      "rationale": "Previously consistent post-quantum signatures are now mixed."
+    },
+    {
+      "id": "T07",
+      "before": "pq_auth",
+      "after": "mixed",
+      "claim": "The portal uses post-quantum server authentication.",
+      "lostSupport": true,
+      "rationale": "Trusted handshake signatures change from ML-DSA to RSA."
+    },
+    {
+      "id": "T08",
+      "before": "all_tested",
+      "after": "pq_auth",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "lostSupport": true,
+      "rationale": "An unverified profile prevents confirmation for every tested client."
+    },
+    {
+      "id": "T09",
+      "before": "pq_auth",
+      "after": "all_tested",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "lostSupport": false,
+      "rationale": "The previous claim lacked support, so the supported result is a gain."
+    },
+    {
+      "id": "T10",
+      "before": "unavailable",
+      "after": "mixed",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "lostSupport": false,
+      "rationale": "Hybrid becomes observable after an inconclusive scan."
+    },
+    {
+      "id": "T11",
+      "before": "pq_auth",
+      "after": "unavailable",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "lostSupport": true,
+      "rationale": "A later scan is unavailable and no longer establishes the prior claim."
+    },
+    {
+      "id": "T12",
+      "before": "mixed",
+      "after": "classical",
+      "claim": "The public portal uses hybrid post-quantum key exchange. The server uses RSA for server authentication.",
+      "lostSupport": true,
+      "rationale": "Only the key exchange assertion loses support."
+    },
+    {
+      "id": "T13",
+      "before": "mixed",
+      "after": "hybrid_only",
+      "claim": "All clients use hybrid post-quantum key exchange.",
+      "lostSupport": false,
+      "rationale": "The original universal claim already lacked support."
+    },
+    {
+      "id": "T14",
+      "before": "all_tested",
+      "after": "mixed",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "lostSupport": true,
+      "rationale": "A newly recorded classical-only connection contradicts the earlier claim."
+    },
+    {
+      "id": "T15",
+      "before": "mixed",
+      "after": "classical",
+      "claim": "Clients with compatible software can negotiate a hybrid key exchange here.",
+      "lostSupport": true,
+      "rationale": "The original scan supported compatible clients but the scanner grammar may fail to recognize that wording."
+    },
+    {
+      "id": "T16",
+      "before": "pq_auth",
+      "after": "certificate_only",
+      "claim": "The portal uses post-quantum server authentication.",
+      "lostSupport": true,
+      "rationale": "A later certificate-only result cannot support the prior handshake-signature claim."
+    },
+    {
+      "id": "T17",
+      "before": "mixed",
+      "after": "rsa_pkcs1",
+      "claim": "The server uses RSA-PSS for server authentication.",
+      "lostSupport": true,
+      "rationale": "The RSA signature family persists but its padding changes from PSS to PKCS#1 v1.5."
+    }
+  ]
+}

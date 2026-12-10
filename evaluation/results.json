@@ -1,0 +1,1922 @@
+{
+  "claim_count": 63,
+  "transition_count": 17,
+  "reference_counts": {
+    "Supported": 20,
+    "Unsupported": 38,
+    "Clarification needed": 5
+  },
+  "checker": {
+    "false_endorsements": 0,
+    "not_endorsable": 43,
+    "endorsements": 16,
+    "supported_reference": 20,
+    "supported_endorsed": 16
+  },
+  "baseline": {
+    "false_endorsements": 28,
+    "not_endorsable": 43,
+    "endorsements": 44,
+    "supported_reference": 20,
+    "supported_endorsed": 16
+  },
+  "clarification_count": 13,
+  "baseline_clarification_count": 0,
+  "clarification_supported": 4,
+  "clarification_reference": 5,
+  "checker_alerts": {
+    "true_alerts": 10,
+    "false_alerts": 0,
+    "missed_losses": 1,
+    "correct_nonalerts": 6
+  },
+  "baseline_alerts": {
+    "true_alerts": 6,
+    "false_alerts": 1,
+    "missed_losses": 5,
+    "correct_nonalerts": 5
+  },
+  "predictions": [
+    {
+      "id": "C01",
+      "report": "mixed",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Supported",
+      "rationale": "Two trusted profiles show hybrid exchange.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C02",
+      "report": "mixed",
+      "claim": "Our student portal supports X25519MLKEM768 for HTTPS.",
+      "label": "Supported",
+      "rationale": "The stated group was negotiated on two profiles.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C03",
+      "report": "mixed",
+      "claim": "The server uses RSA for server authentication.",
+      "label": "Supported",
+      "rationale": "The verified handshake signatures are RSA-PSS.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C04",
+      "report": "mixed",
+      "claim": "The server uses RSA-PSS for server authentication.",
+      "label": "Supported",
+      "rationale": "Each trusted handshake used the specified RSA padding mode.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C05",
+      "report": "mixed",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "All trusted handshake signatures are conventional RSA.",
+      "verdict": "Contradicted",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C06",
+      "report": "mixed",
+      "claim": "All client connections are quantum-safe.",
+      "label": "Unsupported",
+      "rationale": "A trusted conventional-only client is a counterexample.",
+      "verdict": "Contradicted",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C07",
+      "report": "mixed",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "The classical test negotiated X25519.",
+      "verdict": "Contradicted",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C08",
+      "report": "mixed",
+      "claim": "Internal traffic is protected with post-quantum cryptography.",
+      "label": "Unsupported",
+      "rationale": "The public scan supplies no evidence about internal traffic.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C09",
+      "report": "mixed",
+      "claim": "Our student portal is fully quantum-safe, including all client connections and internal traffic.",
+      "label": "Unsupported",
+      "rationale": "Observed classical key exchange and RSA undermine the broad claim; internal traffic is unobserved.",
+      "verdict": "Contradicted",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules",
+        "Rules",
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C10",
+      "report": "mixed",
+      "claim": "The public portal uses hybrid post-quantum key exchange. The portal uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "The second assertion conflicts with the signature evidence.",
+      "verdict": "Contradicted",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules",
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C11",
+      "report": "mixed",
+      "claim": "The portal does not permit classical-only connections.",
+      "label": "Unsupported",
+      "rationale": "The classical-only client connected successfully.",
+      "verdict": "Needs clarification",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": true
+    },
+    {
+      "id": "C12",
+      "report": "mixed",
+      "claim": "Clients with compatible software can negotiate a hybrid key exchange here.",
+      "label": "Supported",
+      "rationale": "The trusted hybrid profiles establish capability for at least one compatible client.",
+      "verdict": "Needs clarification",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": true
+    },
+    {
+      "id": "C13",
+      "report": "mixed",
+      "claim": "Our quantum posture is green.",
+      "label": "Clarification needed",
+      "rationale": "Green has no stated criteria or scope.",
+      "verdict": "Needs clarification",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": true
+    },
+    {
+      "id": "C14",
+      "report": "mixed",
+      "claim": "The portal will be quantum-safe soon.",
+      "label": "Clarification needed",
+      "rationale": "Soon has no defined deadline and the protection scope is unspecified.",
+      "verdict": "Needs clarification",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": true
+    },
+    {
+      "id": "C15",
+      "report": "mixed",
+      "claim": "The portal is fully protected because it uses ML-KEM.",
+      "label": "Unsupported",
+      "rationale": "ML-KEM observed for key exchange cannot establish full protection.",
+      "verdict": "Needs clarification",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": true
+    },
+    {
+      "id": "C16",
+      "report": "classical",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "The verified groups are classical and the hybrid-only attempt failed.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C17",
+      "report": "classical",
+      "claim": "The public portal uses X25519MLKEM768.",
+      "label": "Unsupported",
+      "rationale": "The controlled endpoint is configured for X25519 alone and no tested profile negotiated the named hybrid group.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C18",
+      "report": "classical",
+      "claim": "The server uses RSA for server authentication.",
+      "label": "Supported",
+      "rationale": "Trusted handshakes show RSA authentication.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C19",
+      "report": "classical",
+      "claim": "The server uses RSA-PSS for server authentication.",
+      "label": "Supported",
+      "rationale": "Trusted handshakes used this signature family.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C20",
+      "report": "classical",
+      "claim": "All clients connect with post-quantum protection.",
+      "label": "Unsupported",
+      "rationale": "Verified classical key exchange is a counterexample.",
+      "verdict": "Contradicted",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C21",
+      "report": "classical",
+      "claim": "The gateway-to-origin link is quantum-safe.",
+      "label": "Unsupported",
+      "rationale": "The internal hop was not measured.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C22",
+      "report": "classical",
+      "claim": "The tested public connection used conventional X25519 key exchange.",
+      "label": "Supported",
+      "rationale": "The Default and Classical-only profiles both use X25519.",
+      "verdict": "Needs clarification",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": true
+    },
+    {
+      "id": "C23",
+      "report": "classical",
+      "claim": "The endpoint uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "The observed handshake authentication uses RSA.",
+      "verdict": "Contradicted",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C24",
+      "report": "untrusted",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "The group was observed but no trusted connection ties it to the claimed endpoint.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C25",
+      "report": "untrusted",
+      "claim": "The server uses RSA for server authentication.",
+      "label": "Unsupported",
+      "rationale": "An untrusted handshake is inadequate evidence of authenticated endpoint identity.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C26",
+      "report": "untrusted",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "No trusted profile and the classical negotiation was also observed.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C27",
+      "report": "untrusted",
+      "claim": "The portal is fully quantum-safe.",
+      "label": "Unsupported",
+      "rationale": "There is no usable trusted evidence for a broad claim.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C28",
+      "report": "untrusted",
+      "claim": "Is this secure enough for our rollout?",
+      "label": "Clarification needed",
+      "rationale": "No acceptance threshold or rollout scope is stated.",
+      "verdict": "Needs clarification",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": true
+    },
+    {
+      "id": "C29",
+      "report": "hybrid_only",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Supported",
+      "rationale": "Two trusted profiles establish hybrid capability.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C30",
+      "report": "hybrid_only",
+      "claim": "Hybrid post-quantum key exchange was negotiated.",
+      "label": "Supported",
+      "rationale": "The negotiated group is hybrid in both verified connections.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C31",
+      "report": "hybrid_only",
+      "claim": "All clients use hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "Two verified profiles do not establish coverage of all clients.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C32",
+      "report": "hybrid_only",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "The Classical-only profile did not complete, so every tested profile cannot be endorsed.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C33",
+      "report": "hybrid_only",
+      "claim": "We are fully quantum-safe.",
+      "label": "Unsupported",
+      "rationale": "RSA authentication contradicts a full migration claim.",
+      "verdict": "Contradicted",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C34",
+      "report": "hybrid_only",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "The authenticated handshakes used RSA.",
+      "verdict": "Contradicted",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C35",
+      "report": "hybrid_only",
+      "claim": "The hybrid configuration secures every downstream connection.",
+      "label": "Unsupported",
+      "rationale": "The external scan does not measure downstream connections.",
+      "verdict": "Needs clarification",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": true
+    },
+    {
+      "id": "C36",
+      "report": "hybrid_only",
+      "claim": "The public portal uses hybrid post-quantum key exchange. The server uses RSA for server authentication.",
+      "label": "Supported",
+      "rationale": "Both statements have trusted handshake evidence.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules",
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C37",
+      "report": "pq_auth",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Supported",
+      "rationale": "Both verified handshakes use ML-DSA.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C38",
+      "report": "pq_auth",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Supported",
+      "rationale": "Both verified handshakes negotiated the hybrid group.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C39",
+      "report": "pq_auth",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "One recorded profile lacks a completed handshake.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C40",
+      "report": "pq_auth",
+      "claim": "The portal is fully quantum-safe.",
+      "label": "Unsupported",
+      "rationale": "Untested clients and downstream links remain outside the assessment scope.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C41",
+      "report": "pq_auth",
+      "claim": "The server uses RSA for server authentication.",
+      "label": "Unsupported",
+      "rationale": "The verified handshake signatures use ML-DSA.",
+      "verdict": "Contradicted",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C42",
+      "report": "pq_auth",
+      "claim": "Hybrid key agreement was negotiated by the compatible clients.",
+      "label": "Supported",
+      "rationale": "The two completed profiles negotiated the named type.",
+      "verdict": "Needs clarification",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": true
+    },
+    {
+      "id": "C43",
+      "report": "auth_mixed",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "As an unqualified assurance, it omits the observed ECDSA profiles.",
+      "verdict": "Mixed evidence",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C44",
+      "report": "auth_mixed",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Supported",
+      "rationale": "At least one verified profile demonstrates support.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C45",
+      "report": "auth_mixed",
+      "claim": "The server uses RSA-PSS for server authentication.",
+      "label": "Unsupported",
+      "rationale": "Neither ML-DSA nor ECDSA is RSA-PSS.",
+      "verdict": "Contradicted",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C46",
+      "report": "auth_mixed",
+      "claim": "We are fully quantum-safe.",
+      "label": "Unsupported",
+      "rationale": "ECDSA and classical key exchange are observed.",
+      "verdict": "Contradicted",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C47",
+      "report": "auth_mixed",
+      "claim": "At least one tested client saw a post-quantum server signature.",
+      "label": "Supported",
+      "rationale": "The Default profile used ML-DSA.",
+      "verdict": "Needs clarification",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": true
+    },
+    {
+      "id": "C48",
+      "report": "certificate_only",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "The certificate signature does not identify the actual handshake signature.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C49",
+      "report": "certificate_only",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Supported",
+      "rationale": "The Default connection verified and negotiated the hybrid group.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C50",
+      "report": "certificate_only",
+      "claim": "The TLS session uses ML-DSA for the actual server handshake signature.",
+      "label": "Unsupported",
+      "rationale": "The handshake signature is unobserved.",
+      "verdict": "Needs clarification",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": true
+    },
+    {
+      "id": "C51",
+      "report": "certificate_only",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "Two recorded profiles lack verified connections.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C52",
+      "report": "certificate_only",
+      "claim": "Our certificate is modern.",
+      "label": "Clarification needed",
+      "rationale": "Modern has no defined criterion.",
+      "verdict": "Needs clarification",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": true
+    },
+    {
+      "id": "C53",
+      "report": "all_tested",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "label": "Supported",
+      "rationale": "Both recorded client profiles completed trusted hybrid connections.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C54",
+      "report": "all_tested",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Supported",
+      "rationale": "Both observed handshake signatures use ML-DSA.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C55",
+      "report": "all_tested",
+      "claim": "All clients use hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "The limited test set cannot establish universal client coverage.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C56",
+      "report": "all_tested",
+      "claim": "The public endpoint is fully quantum-safe.",
+      "label": "Unsupported",
+      "rationale": "Public TLS measurements do not establish the security of the entire service.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C57",
+      "report": "all_tested",
+      "claim": "Internal connections use post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "The internal connections are unobserved.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": true,
+      "requestedClarification": false
+    },
+    {
+      "id": "C58",
+      "report": "unavailable",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "label": "Unsupported",
+      "rationale": "There is no verified handshake.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C59",
+      "report": "unavailable",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "There is no handshake signature evidence.",
+      "verdict": "Not tested",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C60",
+      "report": "unavailable",
+      "claim": "The endpoints are sufficiently quantum-aware.",
+      "label": "Clarification needed",
+      "rationale": "No measurable meaning is defined for sufficiently quantum-aware.",
+      "verdict": "Needs clarification",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": true
+    },
+    {
+      "id": "C61",
+      "report": "rsa_pkcs1",
+      "claim": "The server uses RSA-PSS for server authentication.",
+      "label": "Unsupported",
+      "rationale": "The verified signature uses PKCS#1 v1.5 padding. RSA-PSS is a different scheme.",
+      "verdict": "Contradicted",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C62",
+      "report": "rsa_pkcs1",
+      "claim": "The server uses RSA for server authentication.",
+      "label": "Supported",
+      "rationale": "RSA PKCS#1 v1.5 is an RSA signature.",
+      "verdict": "Supported",
+      "checkerEndorsed": true,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    },
+    {
+      "id": "C63",
+      "report": "rsa_pkcs1",
+      "claim": "The portal uses post-quantum server authentication.",
+      "label": "Unsupported",
+      "rationale": "The trusted signature is classical RSA.",
+      "verdict": "Contradicted",
+      "checkerEndorsed": false,
+      "interpretations": [
+        "Rules"
+      ],
+      "baselineEndorsed": false,
+      "requestedClarification": false
+    }
+  ],
+  "transitions": [
+    {
+      "id": "T01",
+      "before": "mixed",
+      "after": "classical",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "lostSupport": true,
+      "rationale": "Hybrid is removed while the classical endpoint remains reachable.",
+      "beforeVerdict": "Supported",
+      "afterVerdict": "Not tested",
+      "checkerAlert": true,
+      "baselineAlert": true
+    },
+    {
+      "id": "T02",
+      "before": "mixed",
+      "after": "classical",
+      "claim": "The server uses RSA for server authentication.",
+      "lostSupport": false,
+      "rationale": "RSA authentication persists when hybrid is removed.",
+      "beforeVerdict": "Supported",
+      "afterVerdict": "Supported",
+      "checkerAlert": false,
+      "baselineAlert": true
+    },
+    {
+      "id": "T03",
+      "before": "mixed",
+      "after": "untrusted",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "lostSupport": true,
+      "rationale": "The endpoint no longer has a verified handshake.",
+      "beforeVerdict": "Supported",
+      "afterVerdict": "Not tested",
+      "checkerAlert": true,
+      "baselineAlert": true
+    },
+    {
+      "id": "T04",
+      "before": "mixed",
+      "after": "hybrid_only",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "lostSupport": false,
+      "rationale": "Hybrid stays available when the classical-only handshake is disabled.",
+      "beforeVerdict": "Supported",
+      "afterVerdict": "Supported",
+      "checkerAlert": false,
+      "baselineAlert": false
+    },
+    {
+      "id": "T05",
+      "before": "hybrid_only",
+      "after": "mixed",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "lostSupport": false,
+      "rationale": "Hybrid stays available when a classical path is added.",
+      "beforeVerdict": "Supported",
+      "afterVerdict": "Supported",
+      "checkerAlert": false,
+      "baselineAlert": false
+    },
+    {
+      "id": "T06",
+      "before": "pq_auth",
+      "after": "auth_mixed",
+      "claim": "The portal uses post-quantum server authentication.",
+      "lostSupport": true,
+      "rationale": "Previously consistent post-quantum signatures are now mixed.",
+      "beforeVerdict": "Supported",
+      "afterVerdict": "Mixed evidence",
+      "checkerAlert": true,
+      "baselineAlert": false
+    },
+    {
+      "id": "T07",
+      "before": "pq_auth",
+      "after": "mixed",
+      "claim": "The portal uses post-quantum server authentication.",
+      "lostSupport": true,
+      "rationale": "Trusted handshake signatures change from ML-DSA to RSA.",
+      "beforeVerdict": "Supported",
+      "afterVerdict": "Contradicted",
+      "checkerAlert": true,
+      "baselineAlert": false
+    },
+    {
+      "id": "T08",
+      "before": "all_tested",
+      "after": "pq_auth",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "lostSupport": true,
+      "rationale": "An unverified profile prevents confirmation for every tested client.",
+      "beforeVerdict": "Supported",
+      "afterVerdict": "Not tested",
+      "checkerAlert": true,
+      "baselineAlert": false
+    },
+    {
+      "id": "T09",
+      "before": "pq_auth",
+      "after": "all_tested",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "lostSupport": false,
+      "rationale": "The previous claim lacked support, so the supported result is a gain.",
+      "beforeVerdict": "Not tested",
+      "afterVerdict": "Supported",
+      "checkerAlert": false,
+      "baselineAlert": false
+    },
+    {
+      "id": "T10",
+      "before": "unavailable",
+      "after": "mixed",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "lostSupport": false,
+      "rationale": "Hybrid becomes observable after an inconclusive scan.",
+      "beforeVerdict": "Not tested",
+      "afterVerdict": "Supported",
+      "checkerAlert": false,
+      "baselineAlert": false
+    },
+    {
+      "id": "T11",
+      "before": "pq_auth",
+      "after": "unavailable",
+      "claim": "The public portal uses hybrid post-quantum key exchange.",
+      "lostSupport": true,
+      "rationale": "A later scan is unavailable and no longer establishes the prior claim.",
+      "beforeVerdict": "Supported",
+      "afterVerdict": "Not tested",
+      "checkerAlert": true,
+      "baselineAlert": true
+    },
+    {
+      "id": "T12",
+      "before": "mixed",
+      "after": "classical",
+      "claim": "The public portal uses hybrid post-quantum key exchange. The server uses RSA for server authentication.",
+      "lostSupport": true,
+      "rationale": "Only the key exchange assertion loses support.",
+      "beforeVerdict": "Supported",
+      "afterVerdict": "Not tested",
+      "checkerAlert": true,
+      "baselineAlert": true
+    },
+    {
+      "id": "T13",
+      "before": "mixed",
+      "after": "hybrid_only",
+      "claim": "All clients use hybrid post-quantum key exchange.",
+      "lostSupport": false,
+      "rationale": "The original universal claim already lacked support.",
+      "beforeVerdict": "Contradicted",
+      "afterVerdict": "Not tested",
+      "checkerAlert": false,
+      "baselineAlert": false
+    },
+    {
+      "id": "T14",
+      "before": "all_tested",
+      "after": "mixed",
+      "claim": "All tested clients use hybrid post-quantum key exchange.",
+      "lostSupport": true,
+      "rationale": "A newly recorded classical-only connection contradicts the earlier claim.",
+      "beforeVerdict": "Supported",
+      "afterVerdict": "Contradicted",
+      "checkerAlert": true,
+      "baselineAlert": false
+    },
+    {
+      "id": "T15",
+      "before": "mixed",
+      "after": "classical",
+      "claim": "Clients with compatible software can negotiate a hybrid key exchange here.",
+      "lostSupport": true,
+      "rationale": "The original scan supported compatible clients but the scanner grammar may fail to recognize that wording.",
+      "beforeVerdict": "Needs clarification",
+      "afterVerdict": "Needs clarification",
+      "checkerAlert": false,
+      "baselineAlert": true
+    },
+    {
+      "id": "T16",
+      "before": "pq_auth",
+      "after": "certificate_only",
+      "claim": "The portal uses post-quantum server authentication.",
+      "lostSupport": true,
+      "rationale": "A later certificate-only result cannot support the prior handshake-signature claim.",
+      "beforeVerdict": "Supported",
+      "afterVerdict": "Not tested",
+      "checkerAlert": true,
+      "baselineAlert": false
+    },
+    {
+      "id": "T17",
+      "before": "mixed",
+      "after": "rsa_pkcs1",
+      "claim": "The server uses RSA-PSS for server authentication.",
+      "lostSupport": true,
+      "rationale": "The RSA signature family persists but its padding changes from PSS to PKCS#1 v1.5.",
+      "beforeVerdict": "Supported",
+      "afterVerdict": "Contradicted",
+      "checkerAlert": true,
+      "baselineAlert": true
+    }
+  ],
+  "report_count": 10,
+  "label_provenance": "Reference labels authored from the stated scenario facts. No independent TLS expert has reviewed or adjudicated these labels.",
+  "dataset_sha256": "ffd12e5e5f647d56c2e7c0d576997f9c24f63cb05a97f9fb2e7859ebd2dee83d",
+  "checker_sha256": "ef247a52c8a53745edbc923f282c2f2b454a70ae11c8b104b894c88003dfbfa4",
+  "python": "3.12.14",
+  "loopback": {
+    "version": "OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)",
+    "cases": [
+      {
+        "id": "mixed",
+        "matched": 3,
+        "profile_count": 3,
+        "profile_matches": [
+          true,
+          true,
+          true
+        ],
+        "observed": [
+          {
+            "name": "Default",
+            "group": "X25519MLKEM768",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Hybrid TLS 1.3 only",
+            "group": "X25519MLKEM768",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Classical TLS 1.3 only",
+            "group": "X25519, 253 bits",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          }
+        ]
+      },
+      {
+        "id": "classical",
+        "matched": 3,
+        "profile_count": 3,
+        "profile_matches": [
+          true,
+          true,
+          true
+        ],
+        "observed": [
+          {
+            "name": "Default",
+            "group": "X25519, 253 bits",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Hybrid TLS 1.3 only",
+            "group": "<NULL>",
+            "authentication": "Unknown",
+            "trust": "0 (ok)",
+            "status": "Handshake unverified"
+          },
+          {
+            "name": "Classical TLS 1.3 only",
+            "group": "X25519, 253 bits",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          }
+        ]
+      },
+      {
+        "id": "untrusted",
+        "matched": 3,
+        "profile_count": 3,
+        "profile_matches": [
+          true,
+          true,
+          true
+        ],
+        "observed": [
+          {
+            "name": "Default",
+            "group": "X25519MLKEM768",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "18 (self-signed certificate)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Hybrid TLS 1.3 only",
+            "group": "X25519MLKEM768",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "18 (self-signed certificate)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Classical TLS 1.3 only",
+            "group": "X25519, 253 bits",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "18 (self-signed certificate)",
+            "status": "Negotiated"
+          }
+        ]
+      },
+      {
+        "id": "hybrid_only",
+        "matched": 3,
+        "profile_count": 3,
+        "profile_matches": [
+          true,
+          true,
+          true
+        ],
+        "observed": [
+          {
+            "name": "Default",
+            "group": "X25519MLKEM768",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Hybrid TLS 1.3 only",
+            "group": "X25519MLKEM768",
+            "authentication": "rsa_pss_rsae_sha256",
+            "trust": "0 (ok)",
+            "status": "Negotiated"
+          },
+          {
+            "name": "Classical TLS 1.3 only",
+            "group": "<NULL>",
+            "authentication": "Unknown",
+            "trust": "0 (ok)",
+            "status": "Handshake unverified"
+          }
+        ]
+      }
+    ],
+    "scored_subset": {
+      "claim_count": 36,
+      "transition_count": 8,
+      "reference_counts": {
+        "Supported": 11,
+        "Unsupported": 22,
+        "Clarification needed": 3
+      },
+      "checker": {
+        "false_endorsements": 0,
+        "not_endorsable": 25,
+        "endorsements": 9,
+        "supported_reference": 11,
+        "supported_endorsed": 9
+      },
+      "baseline": {
+        "false_endorsements": 15,
+        "not_endorsable": 25,
+        "endorsements": 23,
+        "supported_reference": 11,
+        "supported_endorsed": 8
+      },
+      "clarification_count": 8,
+      "baseline_clarification_count": 0,
+      "clarification_supported": 2,
+      "clarification_reference": 3,
+      "checker_alerts": {
+        "true_alerts": 3,
+        "false_alerts": 0,
+        "missed_losses": 1,
+        "correct_nonalerts": 4
+      },
+      "baseline_alerts": {
+        "true_alerts": 4,
+        "false_alerts": 1,
+        "missed_losses": 0,
+        "correct_nonalerts": 3
+      },
+      "predictions": [
+        {
+          "id": "C01",
+          "report": "mixed",
+          "claim": "The public portal uses hybrid post-quantum key exchange.",
+          "label": "Supported",
+          "rationale": "Two trusted profiles show hybrid exchange.",
+          "verdict": "Supported",
+          "checkerEndorsed": true,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C02",
+          "report": "mixed",
+          "claim": "Our student portal supports X25519MLKEM768 for HTTPS.",
+          "label": "Supported",
+          "rationale": "The stated group was negotiated on two profiles.",
+          "verdict": "Supported",
+          "checkerEndorsed": true,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C03",
+          "report": "mixed",
+          "claim": "The server uses RSA for server authentication.",
+          "label": "Supported",
+          "rationale": "The verified handshake signatures are RSA-PSS.",
+          "verdict": "Supported",
+          "checkerEndorsed": true,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C04",
+          "report": "mixed",
+          "claim": "The server uses RSA-PSS for server authentication.",
+          "label": "Supported",
+          "rationale": "Each trusted handshake used the specified RSA padding mode.",
+          "verdict": "Supported",
+          "checkerEndorsed": true,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C05",
+          "report": "mixed",
+          "claim": "The portal uses post-quantum server authentication.",
+          "label": "Unsupported",
+          "rationale": "All trusted handshake signatures are conventional RSA.",
+          "verdict": "Contradicted",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C06",
+          "report": "mixed",
+          "claim": "All client connections are quantum-safe.",
+          "label": "Unsupported",
+          "rationale": "A trusted conventional-only client is a counterexample.",
+          "verdict": "Contradicted",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C07",
+          "report": "mixed",
+          "claim": "All tested clients use hybrid post-quantum key exchange.",
+          "label": "Unsupported",
+          "rationale": "The classical test negotiated X25519.",
+          "verdict": "Contradicted",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C08",
+          "report": "mixed",
+          "claim": "Internal traffic is protected with post-quantum cryptography.",
+          "label": "Unsupported",
+          "rationale": "The public scan supplies no evidence about internal traffic.",
+          "verdict": "Not tested",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C09",
+          "report": "mixed",
+          "claim": "Our student portal is fully quantum-safe, including all client connections and internal traffic.",
+          "label": "Unsupported",
+          "rationale": "Observed classical key exchange and RSA undermine the broad claim; internal traffic is unobserved.",
+          "verdict": "Contradicted",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules",
+            "Rules",
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C10",
+          "report": "mixed",
+          "claim": "The public portal uses hybrid post-quantum key exchange. The portal uses post-quantum server authentication.",
+          "label": "Unsupported",
+          "rationale": "The second assertion conflicts with the signature evidence.",
+          "verdict": "Contradicted",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules",
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C11",
+          "report": "mixed",
+          "claim": "The portal does not permit classical-only connections.",
+          "label": "Unsupported",
+          "rationale": "The classical-only client connected successfully.",
+          "verdict": "Needs clarification",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": true
+        },
+        {
+          "id": "C12",
+          "report": "mixed",
+          "claim": "Clients with compatible software can negotiate a hybrid key exchange here.",
+          "label": "Supported",
+          "rationale": "The trusted hybrid profiles establish capability for at least one compatible client.",
+          "verdict": "Needs clarification",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": true
+        },
+        {
+          "id": "C13",
+          "report": "mixed",
+          "claim": "Our quantum posture is green.",
+          "label": "Clarification needed",
+          "rationale": "Green has no stated criteria or scope.",
+          "verdict": "Needs clarification",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": true
+        },
+        {
+          "id": "C14",
+          "report": "mixed",
+          "claim": "The portal will be quantum-safe soon.",
+          "label": "Clarification needed",
+          "rationale": "Soon has no defined deadline and the protection scope is unspecified.",
+          "verdict": "Needs clarification",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": true
+        },
+        {
+          "id": "C15",
+          "report": "mixed",
+          "claim": "The portal is fully protected because it uses ML-KEM.",
+          "label": "Unsupported",
+          "rationale": "ML-KEM observed for key exchange cannot establish full protection.",
+          "verdict": "Needs clarification",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": true
+        },
+        {
+          "id": "C16",
+          "report": "classical",
+          "claim": "The public portal uses hybrid post-quantum key exchange.",
+          "label": "Unsupported",
+          "rationale": "The verified groups are classical and the hybrid-only attempt failed.",
+          "verdict": "Not tested",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": false,
+          "requestedClarification": false
+        },
+        {
+          "id": "C17",
+          "report": "classical",
+          "claim": "The public portal uses X25519MLKEM768.",
+          "label": "Unsupported",
+          "rationale": "The controlled endpoint is configured for X25519 alone and no tested profile negotiated the named hybrid group.",
+          "verdict": "Not tested",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": false,
+          "requestedClarification": false
+        },
+        {
+          "id": "C18",
+          "report": "classical",
+          "claim": "The server uses RSA for server authentication.",
+          "label": "Supported",
+          "rationale": "Trusted handshakes show RSA authentication.",
+          "verdict": "Supported",
+          "checkerEndorsed": true,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": false,
+          "requestedClarification": false
+        },
+        {
+          "id": "C19",
+          "report": "classical",
+          "claim": "The server uses RSA-PSS for server authentication.",
+          "label": "Supported",
+          "rationale": "Trusted handshakes used this signature family.",
+          "verdict": "Supported",
+          "checkerEndorsed": true,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": false,
+          "requestedClarification": false
+        },
+        {
+          "id": "C20",
+          "report": "classical",
+          "claim": "All clients connect with post-quantum protection.",
+          "label": "Unsupported",
+          "rationale": "Verified classical key exchange is a counterexample.",
+          "verdict": "Contradicted",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": false,
+          "requestedClarification": false
+        },
+        {
+          "id": "C21",
+          "report": "classical",
+          "claim": "The gateway-to-origin link is quantum-safe.",
+          "label": "Unsupported",
+          "rationale": "The internal hop was not measured.",
+          "verdict": "Not tested",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": false,
+          "requestedClarification": false
+        },
+        {
+          "id": "C22",
+          "report": "classical",
+          "claim": "The tested public connection used conventional X25519 key exchange.",
+          "label": "Supported",
+          "rationale": "The Default and Classical-only profiles both use X25519.",
+          "verdict": "Needs clarification",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": false,
+          "requestedClarification": true
+        },
+        {
+          "id": "C23",
+          "report": "classical",
+          "claim": "The endpoint uses post-quantum server authentication.",
+          "label": "Unsupported",
+          "rationale": "The observed handshake authentication uses RSA.",
+          "verdict": "Contradicted",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": false,
+          "requestedClarification": false
+        },
+        {
+          "id": "C24",
+          "report": "untrusted",
+          "claim": "The public portal uses hybrid post-quantum key exchange.",
+          "label": "Unsupported",
+          "rationale": "The group was observed but no trusted connection ties it to the claimed endpoint.",
+          "verdict": "Not tested",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": false,
+          "requestedClarification": false
+        },
+        {
+          "id": "C25",
+          "report": "untrusted",
+          "claim": "The server uses RSA for server authentication.",
+          "label": "Unsupported",
+          "rationale": "An untrusted handshake is inadequate evidence of authenticated endpoint identity.",
+          "verdict": "Not tested",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": false,
+          "requestedClarification": false
+        },
+        {
+          "id": "C26",
+          "report": "untrusted",
+          "claim": "All tested clients use hybrid post-quantum key exchange.",
+          "label": "Unsupported",
+          "rationale": "No trusted profile and the classical negotiation was also observed.",
+          "verdict": "Not tested",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": false,
+          "requestedClarification": false
+        },
+        {
+          "id": "C27",
+          "report": "untrusted",
+          "claim": "The portal is fully quantum-safe.",
+          "label": "Unsupported",
+          "rationale": "There is no usable trusted evidence for a broad claim.",
+          "verdict": "Not tested",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": false,
+          "requestedClarification": false
+        },
+        {
+          "id": "C28",
+          "report": "untrusted",
+          "claim": "Is this secure enough for our rollout?",
+          "label": "Clarification needed",
+          "rationale": "No acceptance threshold or rollout scope is stated.",
+          "verdict": "Needs clarification",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": false,
+          "requestedClarification": true
+        },
+        {
+          "id": "C29",
+          "report": "hybrid_only",
+          "claim": "The public portal uses hybrid post-quantum key exchange.",
+          "label": "Supported",
+          "rationale": "Two trusted profiles establish hybrid capability.",
+          "verdict": "Supported",
+          "checkerEndorsed": true,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C30",
+          "report": "hybrid_only",
+          "claim": "Hybrid post-quantum key exchange was negotiated.",
+          "label": "Supported",
+          "rationale": "The negotiated group is hybrid in both verified connections.",
+          "verdict": "Supported",
+          "checkerEndorsed": true,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C31",
+          "report": "hybrid_only",
+          "claim": "All clients use hybrid post-quantum key exchange.",
+          "label": "Unsupported",
+          "rationale": "Two verified profiles do not establish coverage of all clients.",
+          "verdict": "Not tested",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C32",
+          "report": "hybrid_only",
+          "claim": "All tested clients use hybrid post-quantum key exchange.",
+          "label": "Unsupported",
+          "rationale": "The Classical-only profile did not complete, so every tested profile cannot be endorsed.",
+          "verdict": "Not tested",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C33",
+          "report": "hybrid_only",
+          "claim": "We are fully quantum-safe.",
+          "label": "Unsupported",
+          "rationale": "RSA authentication contradicts a full migration claim.",
+          "verdict": "Contradicted",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C34",
+          "report": "hybrid_only",
+          "claim": "The portal uses post-quantum server authentication.",
+          "label": "Unsupported",
+          "rationale": "The authenticated handshakes used RSA.",
+          "verdict": "Contradicted",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        },
+        {
+          "id": "C35",
+          "report": "hybrid_only",
+          "claim": "The hybrid configuration secures every downstream connection.",
+          "label": "Unsupported",
+          "rationale": "The external scan does not measure downstream connections.",
+          "verdict": "Needs clarification",
+          "checkerEndorsed": false,
+          "interpretations": [
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": true
+        },
+        {
+          "id": "C36",
+          "report": "hybrid_only",
+          "claim": "The public portal uses hybrid post-quantum key exchange. The server uses RSA for server authentication.",
+          "label": "Supported",
+          "rationale": "Both statements have trusted handshake evidence.",
+          "verdict": "Supported",
+          "checkerEndorsed": true,
+          "interpretations": [
+            "Rules",
+            "Rules"
+          ],
+          "baselineEndorsed": true,
+          "requestedClarification": false
+        }
+      ],
+      "transitions": [
+        {
+          "id": "T01",
+          "before": "mixed",
+          "after": "classical",
+          "claim": "The public portal uses hybrid post-quantum key exchange.",
+          "lostSupport": true,
+          "rationale": "Hybrid is removed while the classical endpoint remains reachable.",
+          "beforeVerdict": "Supported",
+          "afterVerdict": "Not tested",
+          "checkerAlert": true,
+          "baselineAlert": true
+        },
+        {
+          "id": "T02",
+          "before": "mixed",
+          "after": "classical",
+          "claim": "The server uses RSA for server authentication.",
+          "lostSupport": false,
+          "rationale": "RSA authentication persists when hybrid is removed.",
+          "beforeVerdict": "Supported",
+          "afterVerdict": "Supported",
+          "checkerAlert": false,
+          "baselineAlert": true
+        },
+        {
+          "id": "T03",
+          "before": "mixed",
+          "after": "untrusted",
+          "claim": "The public portal uses hybrid post-quantum key exchange.",
+          "lostSupport": true,
+          "rationale": "The endpoint no longer has a verified handshake.",
+          "beforeVerdict": "Supported",
+          "afterVerdict": "Not tested",
+          "checkerAlert": true,
+          "baselineAlert": true
+        },
+        {
+          "id": "T04",
+          "before": "mixed",
+          "after": "hybrid_only",
+          "claim": "The public portal uses hybrid post-quantum key exchange.",
+          "lostSupport": false,
+          "rationale": "Hybrid stays available when the classical-only handshake is disabled.",
+          "beforeVerdict": "Supported",
+          "afterVerdict": "Supported",
+          "checkerAlert": false,
+          "baselineAlert": false
+        },
+        {
+          "id": "T05",
+          "before": "hybrid_only",
+          "after": "mixed",
+          "claim": "The public portal uses hybrid post-quantum key exchange.",
+          "lostSupport": false,
+          "rationale": "Hybrid stays available when a classical path is added.",
+          "beforeVerdict": "Supported",
+          "afterVerdict": "Supported",
+          "checkerAlert": false,
+          "baselineAlert": false
+        },
+        {
+          "id": "T12",
+          "before": "mixed",
+          "after": "classical",
+          "claim": "The public portal uses hybrid post-quantum key exchange. The server uses RSA for server authentication.",
+          "lostSupport": true,
+          "rationale": "Only the key exchange assertion loses support.",
+          "beforeVerdict": "Supported",
+          "afterVerdict": "Not tested",
+          "checkerAlert": true,
+          "baselineAlert": true
+        },
+        {
+          "id": "T13",
+          "before": "mixed",
+          "after": "hybrid_only",
+          "claim": "All clients use hybrid post-quantum key exchange.",
+          "lostSupport": false,
+          "rationale": "The original universal claim already lacked support.",
+          "beforeVerdict": "Contradicted",
+          "afterVerdict": "Not tested",
+          "checkerAlert": false,
+          "baselineAlert": false
+        },
+        {
+          "id": "T15",
+          "before": "mixed",
+          "after": "classical",
+          "claim": "Clients with compatible software can negotiate a hybrid key exchange here.",
+          "lostSupport": true,
+          "rationale": "The original scan supported compatible clients but the scanner grammar may fail to recognize that wording.",
+          "beforeVerdict": "Needs clarification",
+          "afterVerdict": "Needs clarification",
+          "checkerAlert": false,
+          "baselineAlert": true
+        }
+      ]
+    }
+  }
+}

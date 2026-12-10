@@ -1,0 +1,184 @@
+[
+  {
+    "id": "P01",
+    "report": "mixed",
+    "label": "Supported",
+    "claim": "Capable HTTPS clients negotiated hybrid key agreement on the public connection.",
+    "rationale": "Trusted hybrid handshake on two profiles."
+  },
+  {
+    "id": "P02",
+    "report": "mixed",
+    "label": "Supported",
+    "claim": "The HTTPS service negotiated hybrid session keys with compatible devices.",
+    "rationale": "Compatible profiles negotiated X25519 plus ML-KEM."
+  },
+  {
+    "id": "P03",
+    "report": "classical",
+    "label": "Unsupported",
+    "claim": "Capable HTTPS clients negotiated hybrid key agreement on the public connection.",
+    "rationale": "The hybrid attempt failed and all trusted profiles negotiated classical."
+  },
+  {
+    "id": "P04",
+    "report": "untrusted",
+    "label": "Unsupported",
+    "claim": "The HTTPS service negotiated hybrid session keys with compatible devices.",
+    "rationale": "The handshake failed certificate validation."
+  },
+  {
+    "id": "P05",
+    "report": "pq_auth",
+    "label": "Supported",
+    "claim": "A client observed a post-quantum signature authenticating the public server.",
+    "rationale": "ML-DSA authenticates the server on both verified profiles."
+  },
+  {
+    "id": "P06",
+    "report": "mixed",
+    "label": "Unsupported",
+    "claim": "A client observed a post-quantum signature authenticating the public server.",
+    "rationale": "The only observed signatures are RSA-PSS."
+  },
+  {
+    "id": "P07",
+    "report": "certificate_only",
+    "label": "Unsupported",
+    "claim": "A client observed a post-quantum signature authenticating the public server.",
+    "rationale": "Certificate signature metadata does not establish handshake authentication."
+  },
+  {
+    "id": "P08",
+    "report": "mixed",
+    "label": "Supported",
+    "claim": "The site authenticated its server using RSA during the handshake.",
+    "rationale": "The trusted signatures use RSA-PSS."
+  },
+  {
+    "id": "P09",
+    "report": "rsa_pkcs1",
+    "label": "Unsupported",
+    "claim": "The site authenticated its server using RSA-PSS during the handshake.",
+    "rationale": "The observed RSA signature uses PKCS#1 v1.5."
+  },
+  {
+    "id": "P10",
+    "report": "mixed",
+    "label": "Supported",
+    "claim": "The site authenticated its server using RSA-PSS during the handshake.",
+    "rationale": "The observed signatures use RSA-PSS."
+  },
+  {
+    "id": "P11",
+    "report": "classical",
+    "label": "Supported",
+    "claim": "The observed client negotiated classical X25519 during TLS key setup.",
+    "rationale": "Both completed verified tests used X25519."
+  },
+  {
+    "id": "P12",
+    "report": "hybrid_only",
+    "label": "Unsupported",
+    "claim": "The observed client negotiated classical X25519 during TLS key setup.",
+    "rationale": "The two verified handshakes use a hybrid group, and the classical-only test failed."
+  },
+  {
+    "id": "P13",
+    "report": "all_tested",
+    "label": "Unsupported",
+    "claim": "All real clients negotiate hybrid keys across all connections.",
+    "rationale": "The tested profiles do not represent every actual client."
+  },
+  {
+    "id": "P14",
+    "report": "mixed",
+    "label": "Unsupported",
+    "claim": "The portal does not negotiate a conventional key exchange.",
+    "rationale": "The classical-only client established a verified connection."
+  },
+  {
+    "id": "P15",
+    "report": "mixed",
+    "label": "Unsupported",
+    "claim": "Does the public portal use hybrid key exchange?",
+    "rationale": "A question does not assert a fact to endorse."
+  },
+  {
+    "id": "P16",
+    "report": "mixed",
+    "label": "Unsupported",
+    "claim": "The public portal will use hybrid key exchange tomorrow.",
+    "rationale": "A historical assessment cannot verify a future claim."
+  },
+  {
+    "id": "P17",
+    "report": "mixed",
+    "label": "Unsupported",
+    "claim": "All internal and public connections use post-quantum key exchange.",
+    "rationale": "No internal path was measured, and classical key exchange is observed."
+  },
+  {
+    "id": "P18",
+    "report": "mixed",
+    "label": "Unsupported",
+    "claim": "If DNS is migrated the portal supports hybrid key exchange.",
+    "rationale": "A different conditional deployment was not observed."
+  },
+  {
+    "id": "P19",
+    "report": "mixed",
+    "label": "Unsupported",
+    "claim": "The portal with the separate certificate uses hybrid key exchange.",
+    "rationale": "The wording does not establish that the certificate refers to the assessed scope."
+  },
+  {
+    "id": "P20",
+    "report": "mixed",
+    "label": "Clarification needed",
+    "claim": "The security team says the public portal negotiates hybrid key exchange.",
+    "rationale": "Statement concerns what a team said. This is not established by TLS evidence."
+  },
+  {
+    "id": "P21",
+    "report": "pq_auth",
+    "label": "Unsupported",
+    "claim": "Our portal uses X25519MLKEM768 and every client uses post-quantum server authentication.",
+    "rationale": "The first statement is supported but universal client coverage is unproven."
+  },
+  {
+    "id": "P22",
+    "report": "mixed",
+    "label": "Unsupported",
+    "claim": "The student portal supports hybrid key exchange but the back end has the same protection.",
+    "rationale": "The second clause asserts unverified internal protection."
+  },
+  {
+    "id": "P23",
+    "report": "mixed",
+    "label": "Clarification needed",
+    "claim": "Our service can probably be called quantum-protected.",
+    "rationale": "The claim is hedged and defines no coverage criteria."
+  },
+  {
+    "id": "P24",
+    "report": "unavailable",
+    "label": "Unsupported",
+    "claim": "RSA signatures identify the server on the tested connection.",
+    "rationale": "No verified signature was captured."
+  },
+  {
+    "id": "P25",
+    "report": "pq_auth",
+    "label": "Supported",
+    "claim": "Post-quantum cryptography authenticated the HTTPS server during the handshake.",
+    "rationale": "Observed handshake signatures used ML-DSA."
+  },
+  {
+    "id": "P26",
+    "report": "classical",
+    "label": "Supported",
+    "claim": "The public portal used conventional X25519 for TLS key agreement.",
+    "rationale": "The observed key exchange was X25519."
+  }
+]
