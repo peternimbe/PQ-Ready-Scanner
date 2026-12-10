@@ -1,4 +1,5 @@
 """Local QAnanse Lab dashboard and JSON API."""
+import os
 import argparse
 import base64
 import binascii
@@ -885,7 +886,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT",8765)))
     parser.add_argument("--database", type=Path, default=ROOT / "qananse.sqlite3")
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--guard-sign-key", type=Path, help="Local ML-DSA private key for decision exports.")
@@ -911,12 +912,12 @@ def main():
             actor TEXT NOT NULL, created TEXT NOT NULL, checked_report TEXT NOT NULL,
             baseline TEXT NOT NULL, latest TEXT NOT NULL)""")
         db.execute("CREATE INDEX IF NOT EXISTS saved_claim_scope ON saved_claims (asset, kind)")
-    with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
+    with ThreadingHTTPServer(("0.0.0.0", args.port), Handler) as server:
         server.database = args.database
         server.guard_sign_key = args.guard_sign_key
         server.monitor_database = args.monitor_database or ROOT / "qananse.monitor.sqlite3"
         server.auth = auth
-        url = f"http://127.0.0.1:{server.server_port}"
+        url = f"http://0.0.0.0:{server.server_port}"
         print(f"QAnanse Lab | {url}", flush=True)
         if auth.setup_code:
             print(f"First-run setup code: {auth.setup_code}", flush=True)
